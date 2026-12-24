@@ -2486,7 +2486,8 @@ function renderTrade(){
     for (j = 0; j < scanNow.length; j++) {
       var sn = scanNow[j];
       if (!sn.ok) continue;
-      parts.push(esc(CFG.MARKET_META[sn.market].sym + ' ▲ ' + sn.dd.up.toFixed(1) + '% · ▼ ' + sn.dd.down.toFixed(1) + '% → ' + signalText(sn.dd.signal)));
+      var sAct = sn.dd.action === 'buy' ? '매수 신호' : (sn.dd.action === 'sell' ? '매도 신호' : (sn.holding ? '보유' : '관망'));
+      parts.push(esc(CFG.MARKET_META[sn.market].sym + ' ▲ ' + sn.dd.up.toFixed(1) + '% · ▼ ' + sn.dd.down.toFixed(1) + '% → ' + sAct));
     }
     if (parts.length) { basisMain = parts.join(' <span class="muted">/</span> '); basisSuffix = '· 실시간 스캔 · 기준 ≥' + athv + '% ' + autoThreshLabel(athv); }
     else { basisMain = '실시간 캔들 데이터 대기 중 — 연결되면 4종목 현재 예측값과 판단 근거를 표시합니다'; basisSuffix = ''; }
@@ -2516,7 +2517,7 @@ function renderAutoScanTable(rows, a){
     if (act === 'buy') { actTxt = '매수'; actCls = 'a-buy'; subTxt = '신호(상승)'; }
     else if (act === 'sell') { actTxt = '매도'; actCls = 'a-sell'; subTxt = r.dd.reason || '신호(하락)'; }
     else if (r.dd.reason && r.dd.reason.indexOf('쿨다운') >= 0) { actTxt = '대기'; actCls = 'a-wait'; subTxt = '재진입 쿨다운'; }
-    else if (r.holding) { actTxt = '보유'; actCls = 'a-hold'; subTxt = '기준 미달 · 유지'; }
+    else if (r.holding) { actTxt = '보유'; actCls = 'a-hold'; subTxt = '평가 ' + fmtPct(isNum(r.dd.pnlPct) ? r.dd.pnlPct : 0, 2); }
     else { actTxt = '관망'; actCls = 'a-wait'; subTxt = '기준 ' + autoThreshOf(a) + '% 미달'; }
     var hit = (act === 'buy' || act === 'sell');
     h += '<div class="st-row' + (hit ? ' hit' : '') + '">'
