@@ -1,5 +1,6 @@
-/* 업비트 예측배틀 Service Worker — 앱 셸 캐시 (API는 캐시하지 않음) */
-const CACHE = 'upbit-battle-shell-v1';
+/* crypto-lab Service Worker — 앱 셸 캐시 (업비트 공개 API 등 외부 요청은 캐시하지 않음)
+   v2: 화면/스크립트는 네트워크 우선(오프라인일 때만 캐시 폴백) → 기존 방문자도 배포 즉시 최신 화면 수신 */
+const CACHE = 'crypto-lab-v2';
 const SHELL = [
   './',
   './index.html',
@@ -32,6 +33,20 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   // 업비트 공개 API 등 외부 요청은 서비스워커가 가로채지 않음 (항상 네트워크 실시간)
   if (url.origin !== self.location.origin) return;
+  const isPage = req.mode === 'navigate' || url.pathname.endsWith('/') || url.pathname.endsWith('/index.html');
+  if (isPage) {
+    // 문서(HTML)는 네트워크 우선 → 실패 시 캐시 폴백
+    event.respondWith(
+      fetch(req).then((res) => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(req, copy));
+        }
+        return res;
+      }).catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(req).then((hit) => {
       if (hit) return hit;
