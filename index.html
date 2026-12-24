@@ -306,13 +306,97 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .coin-hero .cc{font-family:var(--mono);font-size:12px;font-weight:700}
 .mkt-row.trade-mkt{margin-top:8px}
 @media(max-width:560px){.tab-btn{font-size:12px;padding:9px 2px}.cfg-label{width:60px}}
+
+/* ---------- v3: 실시간 예측 보드 (배틀·매매 탭 상단 고정) ---------- */
+.pred-sticky{position:sticky;top:56px;z-index:20;margin:0 0 10px}
+.pred-card{padding:10px 12px 10px;border:1px solid var(--line2);background:linear-gradient(180deg,#16224a,#101832);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+.pred-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pred-title{font-size:13px;font-weight:900;letter-spacing:-.01em}
+.pred-key{font-family:var(--mono);font-size:11px;color:var(--muted);font-weight:700}
+.pred-sig{font-size:11px;font-weight:900;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);white-space:nowrap}
+.pred-sig.ps-buy{color:#04241a;background:linear-gradient(90deg,var(--up2),var(--up));border-color:transparent}
+.pred-sig.ps-sell{color:#2b0707;background:linear-gradient(90deg,#fca5a5,var(--down));border-color:transparent}
+.pred-sig.ps-hold{color:var(--txt);background:#22305a}
+.pred-upd{margin-left:auto;font-size:10px;color:var(--dim);font-family:var(--mono)}
+.pred-main{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr) minmax(0,.9fr);gap:8px;align-items:center}
+.pred-side{border-radius:12px;padding:7px 5px;text-align:center;border:1px solid var(--line)}
+.pred-side .pg{display:block;font-size:17px;font-weight:900;line-height:1.05}
+.pred-side .pl{display:block;font-size:10px;font-weight:700;color:var(--muted)}
+.pred-side .pp{display:block;font-family:var(--mono);font-size:19px;font-weight:900;letter-spacing:-.02em}
+.pred-side.su{border-color:rgba(16,185,129,.55);background:linear-gradient(180deg,rgba(16,185,129,.18),rgba(16,185,129,.04))}
+.pred-side.su .pg,.pred-side.su .pp{color:var(--up2)}
+.pred-side.sd{border-color:rgba(239,68,68,.55);background:linear-gradient(180deg,rgba(239,68,68,.18),rgba(239,68,68,.04))}
+.pred-side.sd .pg,.pred-side.sd .pp{color:var(--down2)}
+.pg-wrap{min-width:0}
+.pg-bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:#1c2748;border:1px solid var(--line2)}
+.pg-bar i{display:block;height:100%;transition:width .5s}
+.pg-up{background:linear-gradient(90deg,var(--up),var(--up2))}
+.pg-down{background:linear-gradient(90deg,var(--down2),var(--down))}
+.pg-labels{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:800;font-family:var(--mono);margin-top:5px;flex-wrap:wrap}
+.pg-labels .pu{color:var(--up2)} .pg-labels .pd{color:var(--down2)}
+.pg-note{font-size:10px;color:var(--dim);margin-top:3px;text-align:center}
+.pred-models{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}
+.pm{border:1px solid var(--line);border-radius:10px;background:#10182f;padding:5px 3px;text-align:center;min-width:0}
+.pm .pm-ic{font-size:13px;line-height:1}
+.pm .pm-n{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
+.pm .pm-g{font-size:14px;font-weight:900;line-height:1.1}
+.pm .pm-s{font-size:9px;font-family:var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm.v-up{border-color:rgba(16,185,129,.45)} .pm.v-up .pm-g{color:var(--up2)}
+.pm.v-down{border-color:rgba(239,68,68,.45)} .pm.v-down .pm-g{color:var(--down2)}
+.pm.v-flat .pm-g{color:var(--muted)}
+.pred-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.ps-item{display:flex;align-items:center;gap:5px;justify-content:space-between;border:1px solid var(--line);background:#10182f;border-radius:9px;padding:5px 7px;font-size:10.5px;min-width:0}
+.ps-item .psm{font-weight:900;color:var(--muted)}
+.ps-item .psv{font-family:var(--mono);font-weight:800;white-space:nowrap}
+.ps-item.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(245,158,11,.3)}
+.ps-item.su .psv{color:var(--up2)} .ps-item.sd .psv{color:var(--down2)} .ps-item.sf .psv{color:var(--muted)}
+@media(max-width:560px){.pred-sticky{top:64px}.pred-models{gap:4px}.pm .pm-n{display:none}.pred-side .pp{font-size:16px}.pg-labels{font-size:10px}.pred-side .pl{display:none}}
+
+/* ---------- v3: 자동매매 판단 근거 ---------- */
+.auto-basis{margin-top:9px;padding:9px 11px;border-radius:11px;border:1px solid rgba(96,165,250,.4);background:rgba(96,165,250,.08);font-size:12px;line-height:1.5}
+.auto-basis b{display:block;font-size:10.5px;color:var(--blue);letter-spacing:.02em;margin-bottom:2px}
+.auto-basis .ab-main{font-weight:800;color:var(--txt)}
+.chip.dim{opacity:.45}
+
+/* ---------- v3: 모델 버전 진화 ---------- */
+.ver-head{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.ver-name{font-family:var(--mono);font-size:22px;font-weight:900;color:var(--gold2);letter-spacing:-.01em}
+.ver-badge{font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.5);color:var(--gold2);white-space:nowrap}
+.ver-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}
+@media(min-width:620px){.ver-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ver-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:8px}
+.ver-actions .btn{margin-top:0}
+.ver-btn.primary{border-color:rgba(16,185,129,.6);background:linear-gradient(180deg,rgba(16,185,129,.22),rgba(16,185,129,.06));color:#a7f3d0}
+.ver-btn.ghost{border-color:var(--line2);background:#141d3a}
+.vtl{position:relative;padding-left:14px}
+.vtl:before{content:'';position:absolute;left:4px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--gold),var(--line2))}
+.vitem{position:relative;border:1px solid var(--line);border-radius:12px;background:#10182f;padding:9px 10px;margin-bottom:7px}
+.vitem:before{content:'';position:absolute;left:-14px;top:14px;width:8px;height:8px;border-radius:99px;background:var(--gold);box-shadow:0 0 0 2px #0b1020}
+.vitem.active{border-color:rgba(245,158,11,.65);background:linear-gradient(180deg,rgba(245,158,11,.12),rgba(245,158,11,.02))}
+.vitem.dim{opacity:.66}
+.v-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.v-name{font-family:var(--mono);font-weight:900;font-size:13.5px;color:var(--gold2)}
+.v-time{font-size:10px;color:var(--dim);font-family:var(--mono)}
+.v-tag{font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:6px;background:#22305a;color:var(--muted);white-space:nowrap}
+.v-tag.cur{background:var(--gold);color:#1a1200}
+.v-tag.auto{background:rgba(16,185,129,.2);color:var(--up2);border:1px solid rgba(16,185,129,.4)}
+.v-metrics{display:flex;gap:8px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);font-family:var(--mono);margin-top:4px}
+.v-metrics b{color:var(--txt)}
+.v-delta{font-weight:800;color:var(--muted)}
+.v-delta.up{color:var(--up2)} .v-delta.down{color:var(--down2)}
+.v-reason{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.v-changes{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
+.v-chg{font-size:9.5px;font-family:var(--mono);padding:1px 6px;border-radius:6px;background:#141d3a;border:1px solid var(--line);color:var(--muted)}
+.v-chg.up{color:var(--up2);border-color:rgba(16,185,129,.35)}
+.v-chg.down{color:var(--down2);border-color:rgba(239,68,68,.35)}
+.v-roll{margin-left:auto;border:1px solid var(--line2);background:#172142;color:var(--txt);font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px}
 </style>
 </head>
 <body>
 <div class="app">
 
   <!-- ================= HEADER ================= -->
-  <header class="hdr">
+  <header class="hdr" id="hdr">
     <div class="hdr-row">
       <div class="brand">
         <img src="icon-192.png" alt="앱 아이콘">
@@ -352,6 +436,11 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 
   <!-- ================= BATTLE TAB ================= -->
   <section class="tab-panel active" id="tabBattle" role="tabpanel">
+
+    <!-- v3 실시간 예측 보드 (상단 고정) -->
+    <div class="pred-sticky" id="predStickBattle">
+      <section class="card pred-card" id="predBoardBattle" aria-label="실시간 상승·하락 예측 보드"><div class="empty">실시간 예측 보드 준비 중…</div></section>
+    </div>
 
     <div class="strip">
       <div class="mkt-row" id="marketTabs"></div>
@@ -420,6 +509,10 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 
   <!-- ================= TRADE TAB (모의 자동/수동 현물매매) ================= -->
   <section class="tab-panel" id="tabTrade" role="tabpanel">
+    <!-- v3 실시간 예측 보드 (상단 고정) -->
+    <div class="pred-sticky" id="predStickTrade">
+      <section class="card pred-card" id="predBoardTrade" aria-label="실시간 상승·하락 예측 보드"><div class="empty">실시간 예측 보드 준비 중…</div></section>
+    </div>
     <div class="trade-grid">
       <div class="stack">
         <section class="card">
@@ -472,6 +565,9 @@ button{font-family:inherit;color:inherit;cursor:pointer}
           <div class="cfg-row"><span class="cfg-label">1회 투입</span><div class="chips" id="autoAllocChips"></div></div>
           <div class="cfg-row"><span class="cfg-label">손절 SL</span><div class="chips" id="autoSlChips"></div></div>
           <div class="cfg-row"><span class="cfg-label">익절 TP</span><div class="chips" id="autoTpChips"></div></div>
+          <div class="cfg-row"><span class="cfg-label">판단 기준</span><div class="chips" id="autoModeChips"></div></div>
+          <div class="cfg-row"><span class="cfg-label">예측 기준</span><div class="chips" id="autoThreshChips"></div></div>
+          <div class="auto-basis" id="autoBasis"><b>🤖 자동매매 판단 근거</b><span class="ab-main">실시간 캔들 데이터 대기 중</span></div>
           <button class="btn" id="btnAutoRun">⚡ 자동매매 즉시 1회 판단</button>
           <div class="bet-hint" id="autoInfo"></div>
         </section>
@@ -482,6 +578,17 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   <!-- ================= EVOLVE TAB ================= -->
   <section class="tab-panel" id="tabEvolve" role="tabpanel">
     <div class="stack">
+      <section class="card" id="verCardEvolve">
+        <h3>🧬 모델 버전 진화 <span class="hint" id="verHint">기록 기반 자동 업그레이드</span></h3>
+        <div id="modelVersionCard"><div class="empty">모델 버전을 준비하는 중…</div></div>
+        <div class="ver-actions">
+          <button class="btn ver-btn primary" id="btnVersionUpgrade">⚡ 지금 기록으로 버전 업그레이드</button>
+          <button class="btn ver-btn ghost" id="btnVersionRollback">↩️ 이전 버전으로 복원(롤백)</button>
+        </div>
+        <div class="sec-title">버전 히스토리 타임라인 <span class="muted">— 버전명 · 시각 · 적중률 · 손익 · 가중치 변화 · 사유</span></div>
+        <div class="vtl" id="versionTimeline"></div>
+      </section>
+
       <section class="card">
         <h3>🛡️ 실전 투입 준비도 게이트 (Readiness Gate) <span class="hint">로컬 Python Walk-Forward 실측</span></h3>
         <div class="gate-wrap">
@@ -538,6 +645,12 @@ button{font-family:inherit;color:inherit;cursor:pointer}
         <div id="tradeHistoryList"></div>
       </section>
       <section class="card">
+        <h3>🧬 모델 버전 기록 <span class="hint" id="histVerHint">기록 기반 자동 업그레이드</span></h3>
+        <div id="histVersionSummary"></div>
+        <div class="vtl" id="histVersionList" style="margin-top:9px"></div>
+        <button class="btn" id="btnGoEvolve">🧬 진화 탭에서 버전 타임라인 보기</button>
+      </section>
+      <section class="card">
         <h3>📜 배틀 히스토리 <span class="hint" id="historyHint"></span></h3>
         <div id="historyList"></div>
       </section>
@@ -590,7 +703,17 @@ var CFG = {
   MAX_TRADES: 200,
   MAX_BATTLES: 300,
   API_BASE: 'https://api.upbit.com',
-  LS_KEY: 'upbit_battle_v2'
+  LS_KEY: 'upbit_battle_v2',
+  /* ---- v3: 실시간 예측 확률 · 예측 연동 자동매매 · 기록 기반 버전 업그레이드 ---- */
+  PRED_K: 2.0,               // 앙상블 점수 → 확률 로지스틱 스케일 (점수 0.2 → 약 60%)
+  PRED_SIGNAL_TH: 55,        // 신호 배지(매수/매도) 기준 확률(%)
+  AUTO_THRESHOLDS: [55, 58, 60, 65],
+  AUTO_THRESHOLDS_DEFAULT: 58,
+  AUTO_MODES: ['prob', 'score'],
+  PRED_WINDOW: 5,            // 실시간 예측 정산 5건마다 자동 버전 업그레이드
+  TRADE_WINDOW: 3,           // 매매 청산 3건마다 자동 버전 업그레이드
+  MAX_VERSIONS: 60,
+  VERSION_START: 'v1.0.0'
 };
 var MODEL_NAMES = ['MA_Trend', 'RSI_Reversion', 'Vol_Breakout', 'Volume_Momentum', 'BB_Regime'];
 var MODEL_INFO = {
@@ -600,6 +723,7 @@ var MODEL_INFO = {
   Volume_Momentum: { label: '거래량 모멘텀', sub: '거래량 ×1.5 + 바디 0.4', icon: '🔊', color: '#34d399' },
   BB_Regime: { label: '볼린저 레짐', sub: 'BB 20,2 · 수축/확장', icon: '🎯', color: '#f472b6' }
 };
+var MODEL_SHORT = { MA_Trend: '추세', RSI_Reversion: '평균회귀', Vol_Breakout: '변동성', Volume_Momentum: '거래량', BB_Regime: '볼린저' };
 var RANKS = [
   { name: '입문자', minXp: 0 },
   { name: '차티스트', minXp: 150 },
@@ -619,6 +743,7 @@ var MISSIONS = [
 function $(id){ return document.getElementById(id); }
 function clamp(x, a, b){ return x < a ? a : (x > b ? b : x); }
 function round4(x){ return Math.round(x * 10000) / 10000; }
+function round1(x){ var r = Math.round(x * 10) / 10; return r === 0 ? 0 : r; }
 function isNum(x){ return typeof x === 'number' && isFinite(x); }
 function groupNum(n){
   var s = String(Math.round(Math.abs(n)));
@@ -661,6 +786,7 @@ function kstDT(ts){
 function kstShort(kst){ return (kst || '').slice(5, 16).replace('T', ' '); }
 function parseKst(kst){ return Date.parse(kst + '+09:00'); }
 function kstFromTs(ts){ return new Date(kstShift(ts)).toISOString().slice(0, 19); }
+function kstHMS(ts){ try { return new Date(kstShift(ts)).toISOString().slice(11, 19); } catch (e) { return '--:--:--'; } }
 function todayKst(){ return kstDateStr(Date.now()); }
 function tfDef(id){ for (var i = 0; i < CFG.TFS.length; i++) if (CFG.TFS[i].id === id) return CFG.TFS[i]; return CFG.TFS[0]; }
 function keyOf(market, tfId){ return market + '|' + tfId; }
@@ -686,14 +812,21 @@ function esc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
    ============================================================ */
 function defaultAuto(){
   return { on: false, market: 'KRW-BTC', tf: '5m', alloc: 50, sl: 3, tp: 5,
+    mode: 'prob', thresh: CFG.AUTO_THRESHOLDS_DEFAULT,
     dayDate: '', dayStartEquity: null, dayHalted: false, cooldownUntil: 0, lastEvalTs: 0, lastDecision: null };
+}
+function defaultModelVer(){
+  return { seq: 0, activeIdx: 0, versions: [],
+    pending: { preds: 0, predHits: 0, exits: 0, wins: 0, pnl: 0, gainSum: [0, 0, 0, 0, 0], gainN: 0 },
+    totals: { preds: 0, predHits: 0, exits: 0, wins: 0, pnl: 0 } };
 }
 function defaultState(){
   return {
-    v: 2, balance: CFG.START_BALANCE, xp: 0, combo: 0, bestCombo: 0,
+    v: 3, balance: CFG.START_BALANCE, xp: 0, combo: 0, bestCombo: 0,
     battles: [], open: {}, evo: {}, stake: CFG.STAKES[0],
     daily: { date: '', claimed: {} }, lastResult: null,
-    holdings: {}, trades: [], auto: defaultAuto()
+    holdings: {}, trades: [], auto: defaultAuto(),
+    modelVer: defaultModelVer(), posMeta: {}
   };
 }
 var S = defaultState();
@@ -734,7 +867,67 @@ function loadState(){
         if (isNum(PA.dayStartEquity)) DA.dayStartEquity = PA.dayStartEquity;
         if (typeof PA.dayHalted === 'boolean') DA.dayHalted = PA.dayHalted;
         if (isNum(PA.cooldownUntil)) DA.cooldownUntil = PA.cooldownUntil;
+        if (PA.mode === 'prob' || PA.mode === 'score') DA.mode = PA.mode;
+        if (CFG.AUTO_THRESHOLDS.indexOf(PA.thresh) >= 0) DA.thresh = PA.thresh;
         if (PA.lastDecision && typeof PA.lastDecision === 'object') DA.lastDecision = PA.lastDecision;
+      }
+      if (p.modelVer && typeof p.modelVer === 'object') {
+        var PM = p.modelVer, MV = S.modelVer;
+        if (PM.versions && PM.versions.length) {
+          for (var vi = 0; vi < PM.versions.length && MV.versions.length < CFG.MAX_VERSIONS; vi++) {
+            var pv = PM.versions[vi];
+            if (!pv || typeof pv.name !== 'string' || !pv.w || pv.w.length !== 5) continue;
+            var wok = true, wcopy = [];
+            for (var wj = 0; wj < 5; wj++) { var wv = Number(pv.w[wj]); if (!isNum(wv) || wv <= 0) wok = false; wcopy.push(wv); }
+            if (!wok) continue;
+            var wsum = 0; for (var wk = 0; wk < 5; wk++) wsum += wcopy[wk];
+            if (!(wsum > 0) || !isFinite(wsum)) continue;
+            for (var wl = 0; wl < 5; wl++) wcopy[wl] = wcopy[wl] / wsum;
+            var chg = [];
+            if (pv.changes && pv.changes.length) {
+              for (var ci = 0; ci < pv.changes.length; ci++) {
+                var pc = pv.changes[ci];
+                if (pc && typeof pc.model === 'string' && isNum(pc.from) && isNum(pc.to) && isNum(pc.delta)) chg.push({ model: pc.model, from: pc.from, to: pc.to, delta: pc.delta });
+              }
+            }
+            MV.versions.push({
+              id: typeof pv.id === 'string' ? pv.id : ('mv' + (MV.versions.length + 1)),
+              seq: isNum(pv.seq) ? pv.seq : (MV.versions.length + 1),
+              name: pv.name, ts: isNum(pv.ts) ? pv.ts : Date.now(), key: typeof pv.key === 'string' ? pv.key : '',
+              w: wcopy,
+              preds: isNum(pv.preds) ? pv.preds : 0, predHits: isNum(pv.predHits) ? pv.predHits : 0,
+              hitRate: isNum(pv.hitRate) ? pv.hitRate : 0, exits: isNum(pv.exits) ? pv.exits : 0, wins: isNum(pv.wins) ? pv.wins : 0,
+              winRate: isNum(pv.winRate) ? pv.winRate : 0, pnl: isNum(pv.pnl) ? pv.pnl : 0,
+              deltaHit: isNum(pv.deltaHit) ? pv.deltaHit : null, deltaWin: isNum(pv.deltaWin) ? pv.deltaWin : null, deltaPnl: isNum(pv.deltaPnl) ? pv.deltaPnl : null,
+              reason: typeof pv.reason === 'string' ? pv.reason : '', changes: chg,
+              source: typeof pv.source === 'string' ? pv.source : 'auto'
+            });
+          }
+          if (MV.versions.length) MV.activeIdx = isNum(PM.activeIdx) ? clamp(Math.round(PM.activeIdx), 0, MV.versions.length - 1) : MV.versions.length - 1;
+        }
+        if (isNum(PM.seq)) MV.seq = PM.seq;
+        if (PM.pending && typeof PM.pending === 'object') {
+          var PP = PM.pending, DP = MV.pending;
+          if (isNum(PP.preds)) DP.preds = PP.preds; if (isNum(PP.predHits)) DP.predHits = PP.predHits;
+          if (isNum(PP.exits)) DP.exits = PP.exits; if (isNum(PP.wins)) DP.wins = PP.wins;
+          if (isNum(PP.pnl)) DP.pnl = PP.pnl; if (isNum(PP.gainN)) DP.gainN = PP.gainN;
+          if (PP.gainSum && PP.gainSum.length === 5) for (var gi = 0; gi < 5; gi++) DP.gainSum[gi] = isNum(Number(PP.gainSum[gi])) ? Number(PP.gainSum[gi]) : 0;
+        }
+        if (PM.totals && typeof PM.totals === 'object') {
+          var PT = PM.totals, DT = MV.totals;
+          if (isNum(PT.preds)) DT.preds = PT.preds; if (isNum(PT.predHits)) DT.predHits = PT.predHits;
+          if (isNum(PT.exits)) DT.exits = PT.exits; if (isNum(PT.wins)) DT.wins = PT.wins;
+          if (isNum(PT.pnl)) DT.pnl = PT.pnl;
+        }
+      }
+      if (p.posMeta && typeof p.posMeta === 'object') {
+        for (var pmm in p.posMeta) if (Object.prototype.hasOwnProperty.call(p.posMeta, pmm)) {
+          var pme = p.posMeta[pmm];
+          if (pme && pme.votes && pme.votes.length === 5) {
+            var vc = []; for (var vk = 0; vk < 5; vk++) vc.push(isNum(Number(pme.votes[vk])) ? Number(pme.votes[vk]) : 0);
+            S.posMeta[pmm] = { votes: vc, ts: isNum(pme.ts) ? pme.ts : 0 };
+          }
+        }
       }
     }
   } catch (e) { S = defaultState(); }
@@ -945,6 +1138,294 @@ function computeEnsemble(key, closed){
 }
 
 /* ============================================================
+   4.5 v3 — 실시간 상승/하락 확률 예측 · 기록 기반 모델 버전 진화
+   ============================================================ */
+function probFromScore(score){
+  var s = clamp(isNum(score) ? score : 0, -5, 5);
+  var z = clamp(CFG.PRED_K * s, -20, 20);
+  var p = 1 / (1 + Math.exp(-z));
+  if (!isFinite(p)) p = 0.5;
+  return p * 100;
+}
+/* 상승% + 하락% = 정확히 100.0 (소수 1자리 반올림 후 하락 = 100 − 상승) */
+function probPair(score){
+  var up = round1(clamp(probFromScore(score), 1, 99));
+  if (!isNum(up)) up = 50;
+  if (up < 1) up = 1; if (up > 99) up = 99;
+  var down = round1(100 - up);
+  return { up: up, down: down };
+}
+function signalOfProb(up, down){
+  var th = CFG.PRED_SIGNAL_TH;
+  if (up >= th) return 'buy';
+  if (down >= th) return 'sell';
+  return 'hold';
+}
+function signalLabel(sig){ return sig === 'buy' ? '🟢 매수 신호' : (sig === 'sell' ? '🔴 매도 신호' : '⚪ 관망 신호'); }
+function signalText(sig){ return sig === 'buy' ? '매수' : (sig === 'sell' ? '매도' : '관망'); }
+function computePrediction(key, closed, ens, scoreOverride){
+  if (!ens) ens = computeEnsemble(key, closed);
+  var score = isNum(scoreOverride) ? scoreOverride : ens.score;
+  var pr = probPair(score);
+  var sig = signalOfProb(pr.up, pr.down);
+  var models = [];
+  for (var i = 0; i < MODEL_NAMES.length; i++) {
+    var s = ens.sigs[i], w = ens.w[i];
+    models.push({ name: MODEL_NAMES[i], label: MODEL_INFO[MODEL_NAMES[i]].label, short: MODEL_SHORT[MODEL_NAMES[i]], icon: MODEL_INFO[MODEL_NAMES[i]].icon,
+      dir: s.dir, conf: round4(s.conf), weight: round4(w), score: round4(w * s.dir * s.conf), reason: s.reason });
+  }
+  return { key: key, up: pr.up, down: pr.down, score: round4(score), signal: sig,
+    dir: sig === 'buy' ? 1 : (sig === 'sell' ? -1 : 0), models: models, computedAt: Date.now() };
+}
+function predictionFor(market, tfId, now){
+  now = isNum(now) ? now : Date.now();
+  var key = keyOf(market, tfId), tf = tfDef(tfId), data = getCandles(key);
+  if (!data || !data.bars || data.bars.length < 40) return null;
+  var closed = closedBarsOf(data.bars, tf.ms, now);
+  if (closed.length < 40) return null;
+  var evo = ensureEvo(key);
+  var lastKst = closed[closed.length - 1].kst;
+  var sig = closed.length + '|' + lastKst + '|' + evo.learned + '|' + evo.w[0].toFixed(6) + ',' + evo.w[1].toFixed(6) + ',' + evo.w[2].toFixed(6) + ',' + evo.w[3].toFixed(6) + ',' + evo.w[4].toFixed(6);
+  var cached = LIVE.predCache[key];
+  if (cached && cached.sig === sig) return cached.pred;
+  var ens = computeEnsemble(key, closed);
+  LIVE.ens[key] = ens;
+  var pred = computePrediction(key, closed, ens);
+  LIVE.predCache[key] = { sig: sig, pred: pred };
+  return pred;
+}
+function predModelsHTML(pred){
+  var h = '';
+  for (var i = 0; i < pred.models.length; i++) {
+    var m = pred.models[i];
+    var cls = m.dir > 0 ? 'v-up' : (m.dir < 0 ? 'v-down' : 'v-flat');
+    var glyph = m.dir > 0 ? '▲' : (m.dir < 0 ? '▼' : '•');
+    h += '<div class="pm ' + cls + '">'
+      + '<div class="pm-ic">' + m.icon + '</div>'
+      + '<div class="pm-n">' + esc(m.short) + '</div>'
+      + '<div class="pm-g">' + glyph + '</div>'
+      + '<div class="pm-s">가중 ' + (m.weight * 100).toFixed(1) + '%</div>'
+      + '<div class="pm-s ' + (m.score > 0 ? 'up' : (m.score < 0 ? 'down' : '')) + '">점수 ' + fmtSigned(m.score, 3) + '</div>'
+      + '</div>';
+  }
+  return h;
+}
+function renderPredBoard(now){
+  now = isNum(now) ? now : Date.now();
+  var market = LIVE.activeMarket, tfId = LIVE.activeTf, tf = tfDef(tfId), meta = CFG.MARKET_META[market];
+  var pred = predictionFor(market, tfId, now);
+  var html;
+  if (!pred) {
+    html = '<div class="pred-head"><span class="pred-title">🔮 실시간 예측 보드</span><span class="pred-key">' + meta.sym + ' · ' + tf.label + '</span>'
+      + '<span class="pred-sig ps-hold">⚪ 관망 신호</span></div>'
+      + '<div class="empty">실시간 캔들 데이터 준비 중… (마감 봉 40개 이상 필요)</div>';
+  } else {
+    var upPct = pred.up, downPct = pred.down;
+    var strip = '';
+    for (var i = 0; i < CFG.MARKETS.length; i++) {
+      var mk = CFG.MARKETS[i], mm = CFG.MARKET_META[mk];
+      var mp = mk === market ? pred : predictionFor(mk, tfId, now);
+      var stCls = 'sf', stTxt = '—';
+      if (mp) {
+        if (mp.up >= mp.down) { stCls = 'su'; stTxt = '▲ ' + mp.up.toFixed(1) + '%'; }
+        else { stCls = 'sd'; stTxt = '▼ ' + mp.down.toFixed(1) + '%'; }
+      }
+      strip += '<div class="ps-item ' + stCls + (mk === market ? ' on' : '') + '" data-ps-market="' + mk + '">'
+        + '<span class="psm" style="color:' + mm.color + '">' + mm.sym + '</span><span class="psv">' + stTxt + '</span></div>';
+    }
+    html = '<div class="pred-head">'
+      + '<span class="pred-title">🔮 실시간 예측 보드</span>'
+      + '<span class="pred-key">' + meta.sym + ' · ' + tf.label + '</span>'
+      + '<span class="pred-sig ps-' + pred.signal + '">' + signalLabel(pred.signal) + '</span>'
+      + '<span class="pred-upd">' + kstHMS(now) + ' 갱신</span>'
+      + '</div>'
+      + '<div class="pred-main">'
+      + '<div class="pred-side su"><span class="pg">▲</span><span class="pl">상승 확률</span><span class="pp">' + upPct.toFixed(1) + '%</span></div>'
+      + '<div class="pg-wrap"><div class="pg-bar"><i class="pg-up" style="width:' + upPct.toFixed(1) + '%"></i><i class="pg-down" style="width:' + downPct.toFixed(1) + '%"></i></div>'
+      + '<div class="pg-labels"><span class="pu">▲ 상승 ' + upPct.toFixed(1) + '%</span><span class="pd">▼ 하락 ' + downPct.toFixed(1) + '%</span></div>'
+      + '<div class="pg-note">5개 AI 모델 가중 투표 · 앙상블 점수 ' + fmtSigned(pred.score, 3) + ' · 합계 100%</div></div>'
+      + '<div class="pred-side sd"><span class="pg">▼</span><span class="pl">하락 확률</span><span class="pp">' + downPct.toFixed(1) + '%</span></div>'
+      + '</div>'
+      + '<div class="pred-models">' + predModelsHTML(pred) + '</div>'
+      + '<div class="pred-strip">' + strip + '</div>';
+  }
+  setHTML('predBoardBattle', html);
+  setHTML('predBoardTrade', html);
+}
+
+/* ---------- 기록 기반 모델 버전 진화 ---------- */
+function versionWeightsSum(w){ var s = 0; for (var i = 0; i < w.length; i++) s += w[i]; return s; }
+function parseVersionNum(name){
+  var m = /^v(\d+)\.(\d+)\.(\d+)$/.exec(String(name || ''));
+  if (!m) return null;
+  return [Number(m[1]), Number(m[2]), Number(m[3])];
+}
+function nextVersionName(mv){
+  var best = [1, 0, 0];
+  for (var i = 0; i < mv.versions.length; i++) {
+    var p = parseVersionNum(mv.versions[i].name);
+    if (!p) continue;
+    if (p[0] > best[0] || (p[0] === best[0] && (p[1] > best[1] || (p[1] === best[1] && p[2] > best[2])))) best = p;
+  }
+  return 'v' + best[0] + '.' + best[1] + '.' + (best[2] + 1);
+}
+function ensureModelVer(){
+  if (!S.modelVer || typeof S.modelVer !== 'object' || !S.modelVer.versions) S.modelVer = defaultModelVer();
+  var mv = S.modelVer;
+  if (!mv.pending) mv.pending = { preds: 0, predHits: 0, exits: 0, wins: 0, pnl: 0, gainSum: [0, 0, 0, 0, 0], gainN: 0 };
+  if (!mv.pending.gainSum || mv.pending.gainSum.length !== 5) mv.pending.gainSum = [0, 0, 0, 0, 0];
+  if (!mv.totals) mv.totals = { preds: 0, predHits: 0, exits: 0, wins: 0, pnl: 0 };
+  if (!mv.versions.length) {
+    var key = keyOf(LIVE.activeMarket, LIVE.activeTf);
+    var evo = ensureEvo(key);
+    var w = evo.w.slice();
+    var sum = versionWeightsSum(w);
+    if (!(sum > 0)) w = [0.2, 0.2, 0.2, 0.2, 0.2]; else for (var i = 0; i < 5; i++) w[i] = w[i] / sum;
+    mv.versions.push({
+      id: 'mv' + (mv.seq + 1), seq: mv.seq + 1, name: CFG.VERSION_START, ts: Date.now(), key: key, w: w,
+      preds: 0, predHits: 0, hitRate: 0, exits: 0, wins: 0, winRate: 0, pnl: 0,
+      deltaHit: null, deltaWin: null, deltaPnl: null,
+      reason: '초기 버전 — Python 진화 가중치 시드에서 시작', changes: [], source: 'init'
+    });
+    mv.seq = mv.seq + 1;
+    mv.activeIdx = 0;
+  }
+  if (!(mv.activeIdx >= 0 && mv.activeIdx < mv.versions.length)) mv.activeIdx = mv.versions.length - 1;
+  return mv;
+}
+function activeVersion(){
+  var mv = ensureModelVer();
+  return mv.versions[mv.activeIdx] || mv.versions[mv.versions.length - 1] || null;
+}
+function upgradeModelVersion(source, key, note){
+  var mv = ensureModelVer();
+  if (!mv.versions.length) return null;
+  var base = activeVersion();
+  var baseW = base.w.slice();
+  var p = mv.pending;
+  var gains = [0, 0, 0, 0, 0];
+  if (p.gainN > 0) for (var i = 0; i < 5; i++) gains[i] = clamp(p.gainSum[i] / p.gainN, -CFG.CLIP, CFG.CLIP);
+  var newW = mixUpdate(baseW, gains);
+  var s = versionWeightsSum(newW);
+  if (!(s > 0) || !isFinite(s)) { newW = baseW.slice(); s = versionWeightsSum(newW); }
+  for (var j = 0; j < 5; j++) newW[j] = newW[j] / s;
+  var changes = [];
+  for (var k = 0; k < 5; k++) {
+    var d = newW[k] - baseW[k];
+    changes.push({ model: MODEL_NAMES[k], from: round4(baseW[k]), to: round4(newW[k]), delta: round4(d) });
+  }
+  var t = mv.totals;
+  var hitRate = t.preds > 0 ? round1(t.predHits / t.preds * 100) : 0;
+  var winRate = t.exits > 0 ? round1(t.wins / t.exits * 100) : 0;
+  var deltaHit = (t.preds > 0 && base.preds > 0) ? round1(hitRate - base.hitRate) : null;
+  var deltaWin = (t.exits > 0 && base.exits > 0) ? round1(winRate - base.winRate) : null;
+  var deltaPnl = round2(t.pnl - (isNum(base.pnl) ? base.pnl : 0));
+  var reasonBits = [];
+  if (p.preds > 0) reasonBits.push('실시간 예측 ' + p.preds + '건 정산(적중률 ' + round1(p.predHits / p.preds * 100) + '%)');
+  if (p.exits > 0) reasonBits.push('매매 청산 ' + p.exits + '건(승률 ' + round1(p.wins / p.exits * 100) + '%, 실현 ' + (p.pnl >= 0 ? '+' : '') + fmtWon(Math.round(p.pnl)) + ')');
+  var reason = (source === 'manual' ? '수동 업그레이드 — ' : '자동 업그레이드 — ')
+    + (reasonBits.length ? reasonBits.join(' · ') + ' → 기록 기반 가중치 온라인 업데이트' : (note || '누적 기록 기반 가중치 미세 조정'));
+  var name = nextVersionName(mv);
+  var v = {
+    id: 'mv' + (mv.seq + 1), seq: mv.seq + 1, name: name, ts: Date.now(), key: key || base.key || keyOf(LIVE.activeMarket, LIVE.activeTf),
+    w: newW.slice(), preds: t.preds, predHits: t.predHits, hitRate: hitRate, exits: t.exits, wins: t.wins, winRate: winRate,
+    pnl: round2(t.pnl), deltaHit: deltaHit, deltaWin: deltaWin, deltaPnl: deltaPnl, reason: reason, changes: changes,
+    source: source || 'auto'
+  };
+  mv.seq = mv.seq + 1;
+  mv.versions.push(v);
+  if (mv.versions.length > CFG.MAX_VERSIONS) { mv.versions.shift(); mv.activeIdx = mv.versions.length - 1; }
+  else mv.activeIdx = mv.versions.length - 1;
+  mv.pending = { preds: 0, predHits: 0, exits: 0, wins: 0, pnl: 0, gainSum: [0, 0, 0, 0, 0], gainN: 0 };
+  if (v.key) {
+    try { ensureEvo(v.key).w = newW.slice(); } catch (e) {}
+    var appliedDiff = 0;
+    try { var ew = ensureEvo(v.key).w; for (var ai = 0; ai < 5; ai++) appliedDiff = Math.max(appliedDiff, Math.abs(ew[ai] - newW[ai])); } catch (e2) {}
+    LIVE.lastVersionApply = { name: v.name, key: v.key, diff: appliedDiff, ts: Date.now() };
+  }
+  saveState();
+  var toastMetric = t.preds > 0 ? ('적중률 ' + hitRate.toFixed(1) + '%') : (t.exits > 0 ? ('승률 ' + winRate.toFixed(1) + '%') : '기록 기반');
+  toast('🧬 기록 기반 업그레이드 완료: ' + v.name + ' (' + toastMetric + ')', 'win');
+  return v;
+}
+function restoreVersionAt(idx){
+  var mv = ensureModelVer();
+  if (!(idx >= 0 && idx < mv.versions.length)) return null;
+  if (idx === mv.activeIdx) return mv.versions[idx];
+  var target = mv.versions[idx];
+  var cur = mv.versions[mv.activeIdx];
+  mv.activeIdx = idx;
+  var key = target.key || keyOf(LIVE.activeMarket, LIVE.activeTf);
+  try { ensureEvo(key).w = target.w.slice(); } catch (e) {}
+  mv.pending = { preds: 0, predHits: 0, exits: 0, wins: 0, pnl: 0, gainSum: [0, 0, 0, 0, 0], gainN: 0 };
+  saveState();
+  toast('↩️ 버전 복원 완료: ' + (cur ? cur.name : '—') + ' → ' + target.name, 'win');
+  return target;
+}
+function rollbackModelVersion(){
+  var mv = ensureModelVer();
+  if (mv.activeIdx <= 0) { toast('↩️ 복원할 이전 버전이 없습니다'); return null; }
+  return restoreVersionAt(mv.activeIdx - 1);
+}
+/* 실시간 예측 1건 정산(다음 봉 마감) — 누적 통계와 버전 업그레이드 트리거(5건) */
+function recordPredictionSettlement(key, predDir, r, gains){
+  var mv = ensureModelVer();
+  var t = mv.totals, p = mv.pending;
+  var hit = (predDir > 0 && r > 0) || (predDir < 0 && r < 0) || (predDir === 0 && Math.abs(r) <= CFG.FLAT_BAND);
+  t.preds++; if (hit) t.predHits++;
+  p.preds++; if (hit) p.predHits++;
+  if (gains) {
+    for (var i = 0; i < 5; i++) p.gainSum[i] += clamp(isNum(gains[i]) ? gains[i] : 0, -CFG.CLIP, CFG.CLIP);
+    p.gainN++;
+  }
+  var up = null;
+  if (p.preds >= CFG.PRED_WINDOW) up = upgradeModelVersion('auto', key, '');
+  return up;
+}
+/* 매매 청산 1건 기록 — 누적 통계와 버전 업그레이드 트리거(3건) */
+function recordTradeExit(rec){
+  if (!rec || rec.kind !== 'sell') return null;
+  var mv = ensureModelVer();
+  var t = mv.totals, p = mv.pending;
+  var pnl = isNum(rec.pnl) ? rec.pnl : 0;
+  t.exits++; p.exits++;
+  if (pnl > 0) { t.wins++; p.wins++; }
+  t.pnl = round2(t.pnl + pnl); p.pnl = round2(p.pnl + pnl);
+  var pm = S.posMeta ? S.posMeta[rec.market] : null;
+  if (pm && pm.votes && pm.votes.length === 5) {
+    var sgn = pnl >= 0 ? 1 : -1;
+    for (var i = 0; i < 5; i++) p.gainSum[i] += clamp(sgn * pm.votes[i] * 1.5, -CFG.CLIP, CFG.CLIP);
+    p.gainN++;
+  }
+  var up = null;
+  if (p.exits >= CFG.TRADE_WINDOW) {
+    var tk = (S.auto && S.auto.market === rec.market) ? keyOf(rec.market, S.auto.tf) : keyOf(rec.market, LIVE.activeTf);
+    up = upgradeModelVersion('auto', tk, '');
+  }
+  return up;
+}
+function currentVotesFor(market){
+  var tfId = LIVE.activeTf;
+  if (S.auto && S.auto.market === market) tfId = S.auto.tf;
+  var key = keyOf(market, tfId), data = getCandles(key), tf = tfDef(tfId);
+  if (!data || !data.bars) return null;
+  var closed = closedBarsOf(data.bars, tf.ms, Date.now());
+  if (closed.length < 40) return null;
+  var feats = computeFeatures(closed), t = closed.length - 1, sigs = evalModels(feats, t);
+  var v = [];
+  for (var i = 0; i < sigs.length; i++) v.push(round4(sigs[i].dir * sigs[i].conf));
+  return v;
+}
+function toastUpgradeSince(seqBefore){
+  var mv = S.modelVer;
+  if (mv && mv.seq > seqBefore && mv.versions.length) {
+    var v = mv.versions[mv.activeIdx];
+    var metric = (v.preds > 0 ? ('적중률 ' + (isNum(v.hitRate) ? v.hitRate.toFixed(1) : '0.0') + '%') : (v.exits > 0 ? ('승률 ' + (isNum(v.winRate) ? v.winRate.toFixed(1) : '0.0') + '%') : '기록 기반'));
+    toast('🧬 기록 기반 업그레이드 완료: ' + v.name + ' (' + metric + ')', 'win');
+  }
+}
+
+/* ============================================================
    5. 업비트 공개 API · 데이터
    ============================================================ */
 var SEED = null;
@@ -952,7 +1433,7 @@ var SEED_CANDLES = {};
 var EVO_UI = { ds: 'KRW-BTC_1h' };
 var LIVE = {
   tickers: {}, candles: {}, activeMarket: 'KRW-BTC', activeTf: '5m',
-  apiOk: false, lastFetchAt: 0, lastSettlePoll: 0, ens: {}, polling: false
+  apiOk: false, lastFetchAt: 0, lastSettlePoll: 0, ens: {}, polling: false, predCache: {}
 };
 
 function fetchJSON(url, timeoutMs){
@@ -1042,6 +1523,11 @@ function pollTicker(){
 }
 function keysToPoll(){
   var list = [keyOf(LIVE.activeMarket, LIVE.activeTf)];
+  /* v3: 4종목 미니 예측 스트립을 실시간으로 갱신하기 위해 활성 타임프레임의 전 종목을 폴링 */
+  for (var mi = 0; mi < CFG.MARKETS.length; mi++) {
+    var mk = keyOf(CFG.MARKETS[mi], LIVE.activeTf);
+    if (list.indexOf(mk) < 0) list.push(mk);
+  }
   if (S.auto) { var ak = keyOf(S.auto.market, S.auto.tf); if (list.indexOf(ak) < 0) list.push(ak); }
   for (var k in S.open) if (Object.prototype.hasOwnProperty.call(S.open, k) && list.indexOf(k) < 0) list.push(k);
   return list;
@@ -1101,6 +1587,11 @@ function learnFromClosedBars(key, market, tfId){
       gains.push(g);
       if (g > best) { best = g; bestIdx = m; }
     }
+    /* v3: 이 봉 직전 가중치로 계산한 실시간 예측(방향)을 다음 봉 실제 수익률로 정산 → 기록 기반 버전 진화 */
+    var predScore = 0;
+    for (var pm = 0; pm < MODEL_NAMES.length; pm++) predScore += evo.w[pm] * sigs[pm].dir * sigs[pm].conf;
+    var predPr = probPair(predScore);
+    var predDir = predPr.up >= CFG.PRED_SIGNAL_TH ? 1 : (predPr.down >= CFG.PRED_SIGNAL_TH ? -1 : 0);
     evo.w = mixUpdate(evo.w, gains);
     evo.learned++;
     evo.history.push({ kst: closed[p + 1].kst, w: evo.w.map(round4) });
@@ -1108,6 +1599,7 @@ function learnFromClosedBars(key, market, tfId){
     evo.log.unshift({ kst: closed[p + 1].kst, r: r, top: MODEL_NAMES[bestIdx], topG: best });
     if (evo.log.length > 8) evo.log.length = 8;
     evo.lastPredKst = closed[p + 1].kst;
+    recordPredictionSettlement(key, predDir, r, gains);
     changed = true;
   }
   if (changed) saveState();
@@ -1296,6 +1788,9 @@ function execBuy(mode, market, notionalWon, reason, price, score){
     h.qty = newQty;
   } else {
     S.holdings[market] = { qty: qty, avgPrice: total / qty };
+    /* v3: 진입 시점 모델 투표 저장 → 청산 시 기록 기반 가중치 갱신에 사용 */
+    if (!S.posMeta) S.posMeta = {};
+    S.posMeta[market] = { votes: currentVotesFor(market) || [0, 0, 0, 0, 0], ts: Date.now() };
   }
   S.balance = round2(S.balance - total);
   var slipWon = qty * (fill - price);
@@ -1326,11 +1821,13 @@ function execSell(mode, market, qty, reason, price, score){
   S.balance = round2(S.balance + proceeds);
   var left = round8(h.qty - qty);
   if (all || left <= 1e-8) delete S.holdings[market]; else h.qty = left;
+  if (all || left <= 1e-8) { if (S.posMeta) delete S.posMeta[market]; }
   var slipWon = qty * (price - fill);
   var rec = { id: 't' + Date.now() + '_' + S.trades.length, ts: Date.now(), mode: mode, kind: 'sell', market: market,
     price: price, fillPrice: fill, qty: qty, notional: round2(gross), fee: round2(fee), slip: round2(slipWon),
     pnl: round2(pnl), pnlPct: round4(pnlPct), reason: reason, score: isNum(score) ? round4(score) : null };
   pushTrade(rec);
+  recordTradeExit(rec);
   return { ok: true, rec: rec };
 }
 
@@ -1355,9 +1852,11 @@ function manualSellPct(pct){
   var p = pct >= 100 ? 100 : pct;
   var qty = p >= 100 ? h.qty : h.qty * p / 100;
   if (p < 100 && qty * price < CFG.MIN_ORDER) { toast('최소 주문금액(₩5,000) 미만입니다 — 매도 전량을 이용하세요', 'lose'); return false; }
+  var seq0 = S.modelVer ? S.modelVer.seq : 0;
   var r = execSell('manual', m, qty, '수동', price, null);
   if (!r.ok) { toast(r.err, 'lose'); return false; }
   toast('✅ 수동 매도 · ' + CFG.MARKET_META[m].sym + ' ' + fmtWon(Math.round(r.rec.notional)) + ' · 실현 ' + (r.rec.pnl >= 0 ? '+' : '') + fmtWon(Math.round(r.rec.pnl)) + ' (' + fmtPct(r.rec.pnlPct, 2) + ')', r.rec.pnl >= 0 ? 'win' : 'lose');
+  toastUpgradeSince(seq0);
   renderAll();
   return true;
 }
@@ -1377,15 +1876,19 @@ function manualOrder(kind, won){
     if (!h) { toast(CFG.MARKET_META[m].sym + ' 보유 수량이 없습니다', 'lose'); return false; }
     var qty = won / price;
     if (qty > h.qty * (1 + 1e-9)) { toast('보유 수량을 초과합니다 (보유 평가금 ' + fmtWon(Math.round(h.qty * price)) + ')', 'lose'); return false; }
+    var seq0b = S.modelVer ? S.modelVer.seq : 0;
     var r2 = execSell('manual', m, qty, '수동', price, null);
     if (!r2.ok) { toast(r2.err, 'lose'); return false; }
     toast('✅ 수동 매도 · ' + CFG.MARKET_META[m].sym + ' ' + fmtWon(Math.round(r2.rec.notional)) + ' · 실현 ' + (r2.rec.pnl >= 0 ? '+' : '') + fmtWon(Math.round(r2.rec.pnl)) + ' (' + fmtPct(r2.rec.pnlPct, 2) + ')', r2.rec.pnl >= 0 ? 'win' : 'lose');
+    toastUpgradeSince(seq0b);
   }
   renderAll();
   return true;
 }
 
 /* ---------- 자동매매 ---------- */
+function autoModeOf(a){ return a.mode === 'score' ? 'score' : 'prob'; }
+function autoThreshOf(a){ return (isNum(a.thresh) && CFG.AUTO_THRESHOLDS.indexOf(a.thresh) >= 0) ? a.thresh : CFG.AUTO_THRESHOLDS_DEFAULT; }
 function autoCtx(a, now){
   var key = keyOf(a.market, a.tf), tf = tfDef(a.tf);
   var data = getCandles(key);
@@ -1396,21 +1899,37 @@ function autoCtx(a, now){
   var price = tradePrice(a.market);
   if (!price) return null;
   var ens = computeEnsemble(key, closed);
-  return { key: key, tf: tf, closed: closed, ens: ens, price: price };
+  var pred = computePrediction(key, closed, ens);
+  return { key: key, tf: tf, closed: closed, ens: ens, pred: pred, price: price };
 }
-function autoDecide(a, score, price, h, now){
+/* v3: 판단 기준 — 'prob'(기본): 실시간 상승 예측 ≥ 기준% → 매수, 하락 예측 ≥ 기준% → 전량 매도
+   'score': 기존 앙상블 점수 ±TRADE_ABS. 손절/익절/보유/쿨다운 규칙은 두 모드 공통. */
+function autoDecide(a, score, price, h, now, pred){
+  var mode = autoModeOf(a), th = autoThreshOf(a);
+  var pr = (pred && isNum(pred.up)) ? { up: pred.up, down: pred.down } : probPair(score);
+  var upP = pr.up, downP = pr.down;
+  var upTxt = '▲ 상승 ' + upP.toFixed(1) + '%', dnTxt = '▼ 하락 ' + downP.toFixed(1) + '%';
   if (h && h.qty > 0) {
     var pnlPct = h.avgPrice > 0 ? (price / h.avgPrice - 1) * 100 : 0;
-    if (pnlPct <= -a.sl) return { action: 'sell', reason: '손절', pnlPct: pnlPct };
-    if (pnlPct >= a.tp) return { action: 'sell', reason: '익절', pnlPct: pnlPct };
-    if (score <= -CFG.TRADE_ABS) return { action: 'sell', reason: '신호(하락)', pnlPct: pnlPct };
-    return { action: 'hold', reason: '보유 유지 · 평가 ' + fmtPct(pnlPct, 2), pnlPct: pnlPct };
+    if (pnlPct <= -a.sl) return { action: 'sell', reason: '손절', pnlPct: pnlPct, up: upP, down: downP,
+      basis: '평가 ' + fmtPct(pnlPct, 2) + ' → 손절선 −' + a.sl + '% 이탈, 전량 매도' };
+    if (pnlPct >= a.tp) return { action: 'sell', reason: '익절', pnlPct: pnlPct, up: upP, down: downP,
+      basis: '평가 ' + fmtPct(pnlPct, 2) + ' → 익절선 +' + a.tp + '% 도달, 전량 매도' };
+    var sellSig = mode === 'score' ? score <= -CFG.TRADE_ABS : downP >= th;
+    if (sellSig) return { action: 'sell', reason: '신호(하락)', pnlPct: pnlPct, up: upP, down: downP,
+      basis: mode === 'score' ? ('앙상블 점수 ' + fmtSigned(score, 3) + ' → 임계 −' + CFG.TRADE_ABS + ' 이하, 전량 매도') : (dnTxt + ' → 기준 ' + th + '% 초과, 전량 매도') };
+    return { action: 'hold', reason: '보유 유지 · 평가 ' + fmtPct(pnlPct, 2), pnlPct: pnlPct, up: upP, down: downP,
+      basis: mode === 'score' ? ('앙상블 점수 ' + fmtSigned(score, 3) + ' → 임계 ±' + CFG.TRADE_ABS + ' 이내, 보유 유지 · 평가 ' + fmtPct(pnlPct, 2)) : (dnTxt + ' → 기준 ' + th + '% 미달, 보유 유지 · 평가 ' + fmtPct(pnlPct, 2)) };
   }
-  if (score >= CFG.TRADE_ABS) {
-    if (now < (a.cooldownUntil || 0)) return { action: 'hold', reason: '재진입 대기 (손절/익절 후 쿨다운)' };
-    return { action: 'buy', reason: '신호(상승)' };
+  var buySig = mode === 'score' ? score >= CFG.TRADE_ABS : upP >= th;
+  if (buySig) {
+    if (now < (a.cooldownUntil || 0)) return { action: 'hold', reason: '재진입 대기 (손절/익절 후 쿨다운)', up: upP, down: downP,
+      basis: (mode === 'score' ? ('앙상블 점수 ' + fmtSigned(score, 3) + ' → 임계 +' + CFG.TRADE_ABS + ' 초과') : (upTxt + ' → 기준 ' + th + '% 초과')) + '지만, 재진입 대기(손절/익절 후 1봉 쿨다운)' };
+    return { action: 'buy', reason: '신호(상승)', up: upP, down: downP,
+      basis: mode === 'score' ? ('앙상블 점수 ' + fmtSigned(score, 3) + ' → 임계 +' + CFG.TRADE_ABS + ' 초과, 매수 진입') : (upTxt + ' → 기준 ' + th + '% 초과, 매수 진입') };
   }
-  return { action: 'hold', reason: '관망 · 점수 ' + fmtSigned(score, 3) };
+  return { action: 'hold', reason: mode === 'score' ? ('관망 · 점수 ' + fmtSigned(score, 3)) : ('관망 · 기준 ' + th + '% 미달'), up: upP, down: downP,
+    basis: mode === 'score' ? ('앙상블 점수 ' + fmtSigned(score, 3) + ' → 임계 ±' + CFG.TRADE_ABS + ' 이내, 관망') : (upTxt + ' → 기준 ' + th + '% 미달, 관망') };
 }
 function autoCheckCircuit(now){
   now = now || Date.now();
@@ -1447,13 +1966,18 @@ function autoEvaluate(opts){
   var ctx = autoCtx(a, now);
   if (!ctx) { if (opts.explicit) toast('실시간 시세·캔들 데이터 준비 중 — 잠시 후 다시 시도하세요', 'lose'); return null; }
   var score = isNum(opts.overrideScore) ? opts.overrideScore : ctx.ens.score;
+  var pred = isNum(opts.overrideScore) ? computePrediction(ctx.key, ctx.closed, ctx.ens, score) : ctx.pred;
   var price = ctx.price, sym = CFG.MARKET_META[a.market].sym, tf = ctx.tf;
   var h = getHolding(a.market);
-  var dd = autoDecide(a, score, price, h, now);
-  var dec = { ts: now, market: a.market, tf: a.tf, score: round4(score), price: price, action: dd.action, reason: dd.reason, kind: a.on ? 'live' : 'preview' };
+  var dd = autoDecide(a, score, price, h, now, pred);
+  var mode = autoModeOf(a), th = autoThreshOf(a);
+  var seq0 = S.modelVer ? S.modelVer.seq : 0;
+  var dec = { ts: now, market: a.market, tf: a.tf, score: round4(score), price: price, action: dd.action, reason: dd.reason,
+    kind: a.on ? 'live' : 'preview', up: dd.up, down: dd.down, signal: signalOfProb(dd.up, dd.down), mode: mode, thresh: th,
+    basis: sym + ' ' + tf.label + ' ' + dd.basis };
   if (!a.on) {
     a.lastDecision = dec; saveState();
-    toast('🔎 미리 판단 (자동 OFF · 실행 안 함): ' + sym + ' ' + tf.label + ' · ' + autoActionText(dec) + ' · ' + dec.reason);
+    toast('🔎 미리 판단 (자동 OFF · 실행 안 함): ' + autoActionText(dec) + ' · ' + dec.basis);
     return dec;
   }
   var executed = false;
@@ -1480,10 +2004,11 @@ function autoEvaluate(opts){
   var sig = dec.action + '|' + dec.reason;
   if (executed || a._lastSig !== sig) { a._lastSig = sig; saveState(); }
   if (executed) {
-    if (dd.action === 'buy') toast('🤖 자동매매 매수 · ' + sym + ' ' + fmtWon(Math.round(dec.notional)) + ' (' + dd.reason + ' · 점수 ' + fmtSigned(score, 3) + ')', 'win');
-    else toast('🤖 자동매매 매도 · ' + sym + ' ' + dd.reason + ' · 실현 ' + (dec.pnl >= 0 ? '+' : '') + fmtWon(Math.round(dec.pnl)) + ' (' + fmtPct(dec.pnlPct, 2) + ')', dec.pnl >= 0 ? 'win' : 'lose');
+    if (dd.action === 'buy') toast('🤖 자동매매 매수 · ' + sym + ' ' + fmtWon(Math.round(dec.notional)) + ' (' + dec.basis + ')', 'win');
+    else toast('🤖 자동매매 매도 · ' + sym + ' ' + dd.reason + ' · 실현 ' + (dec.pnl >= 0 ? '+' : '') + fmtWon(Math.round(dec.pnl)) + ' (' + fmtPct(dec.pnlPct, 2) + ') · ' + dec.basis, dec.pnl >= 0 ? 'win' : 'lose');
+    toastUpgradeSince(seq0);
   } else if (opts.explicit && !halted) {
-    toast('🤖 자동 판단: ' + sym + ' ' + tf.label + ' · ' + autoActionText(dec) + ' · ' + dec.reason);
+    toast('🤖 자동 판단: ' + sym + ' ' + tf.label + ' · ' + autoActionText(dec) + ' · ' + dec.basis);
   }
   return dec;
 }
@@ -1513,15 +2038,19 @@ function setAutoCfg(field, val){
   else if (field === 'alloc') { val = Number(val); if (CFG.ALLOCS.indexOf(val) >= 0) a.alloc = val; }
   else if (field === 'sl') { val = Number(val); if (CFG.SLS.indexOf(val) >= 0) a.sl = val; }
   else if (field === 'tp') { val = Number(val); if (CFG.TPS.indexOf(val) >= 0) a.tp = val; }
+  else if (field === 'mode') { if (CFG.AUTO_MODES.indexOf(val) >= 0) a.mode = val; }
+  else if (field === 'thresh') { val = Number(val); if (CFG.AUTO_THRESHOLDS.indexOf(val) >= 0) a.thresh = val; }
   else return false;
   saveState(); renderTrade();
-  if (a.on && field === 'market') { autoEvaluate({ force: true }); renderTrade(); }
+  if (a.on && (field === 'market' || field === 'mode' || field === 'thresh')) { autoEvaluate({ force: true }); renderTrade(); }
   return true;
 }
 function resetTradeAccount(){
   S.balance = CFG.START_BALANCE;
   S.holdings = {}; S.trades = []; S.open = {}; S.stake = CFG.STAKES[0];
   S.auto = defaultAuto();
+  S.posMeta = {};
+  if (S.modelVer && S.modelVer.pending) { S.modelVer.pending.exits = 0; S.modelVer.pending.wins = 0; S.modelVer.pending.pnl = 0; }
   saveState(); renderAll();
   toast('💰 모의 자본금을 ₩100,000으로 리셋했습니다');
 }
@@ -1638,12 +2167,26 @@ function renderTrade(){
   var atp = '';
   for (j = 0; j < CFG.TPS.length; j++) atp += '<button class="chip' + (a.tp === CFG.TPS[j] ? ' active' : '') + '" data-auto-tp="' + CFG.TPS[j] + '">+' + CFG.TPS[j] + '%</button>';
   setHTML('autoTpChips', atp);
+  /* v3: 판단 기준(예측 확률 % / 앙상블 점수) · 예측 기준 확률(%) */
+  var amode = autoModeOf(a), athv = autoThreshOf(a);
+  setHTML('autoModeChips',
+    '<button class="chip' + (amode === 'prob' ? ' active' : '') + '" data-auto-mode="prob">예측 확률 %</button>'
+    + '<button class="chip' + (amode === 'score' ? ' active' : '') + '" data-auto-mode="score">앙상블 점수</button>');
+  var ath = '';
+  for (j = 0; j < CFG.AUTO_THRESHOLDS.length; j++) {
+    var thv = CFG.AUTO_THRESHOLDS[j];
+    ath += '<button class="chip' + (athv === thv ? ' active' : '') + (amode === 'score' ? ' dim' : '') + '" data-auto-thresh="' + thv + '">≥ ' + thv + '%</button>';
+  }
+  setHTML('autoThreshChips', ath);
 
   var ctx = autoCtx(a, Date.now());
   var tgm = CFG.MARKET_META[a.market];
-  var ai = '<b>매수</b> AI 점수 ≥ +' + CFG.TRADE_ABS + ' · <b>매도</b> 점수 ≤ −' + CFG.TRADE_ABS + ' 또는 손절/익절 · <b>서킷 브레이커</b> 일일 −' + Math.round(CFG.DAILY_LOSS_LIMIT * 100) + '% · 체결마다 수수료 0.05% + 슬리피지 0.05% 차감<br>';
+  var ai = (amode === 'prob'
+    ? ('<b>예측 확률 기준</b> ▲ 상승 ≥ ' + athv + '% → 매수 · ▼ 하락 ≥ ' + athv + '% → 전량 매도')
+    : ('<b>앙상블 점수 기준</b> 점수 ≥ +' + CFG.TRADE_ABS + ' → 매수 · ≤ −' + CFG.TRADE_ABS + ' → 전량 매도'))
+    + ' · <b>손절</b> −' + a.sl + '% · <b>익절</b> +' + a.tp + '% · <b>서킷 브레이커</b> 일일 −' + Math.round(CFG.DAILY_LOSS_LIMIT * 100) + '% · 체결마다 수수료 0.05% + 슬리피지 0.05% 차감<br>';
   if (ctx) {
-    ai += '현재 ' + tgm.sym + ' ' + tfDef(a.tf).label + ' AI 앙상블 점수 <b class="' + (ctx.ens.score >= 0 ? 'up' : 'down') + '">' + fmtSigned(ctx.ens.score, 3) + '</b> (' + dirGlyph(ctx.ens.dir) + ' ' + dirText(ctx.ens.dir) + ') · 현재가 <b>' + fmtPrice(ctx.price) + '</b><br>';
+    ai += '현재 ' + tgm.sym + ' ' + tfDef(a.tf).label + ' 예측 <b class="' + (ctx.pred.up >= 50 ? 'up' : 'down') + '">▲ 상승 ' + ctx.pred.up.toFixed(1) + '% · ▼ 하락 ' + ctx.pred.down.toFixed(1) + '%</b> (' + signalLabel(ctx.pred.signal) + ') · 앙상블 점수 <b>' + fmtSigned(ctx.ens.score, 3) + '</b> · 현재가 <b>' + fmtPrice(ctx.price) + '</b><br>';
   } else {
     ai += '현재 ' + tgm.sym + ' ' + tfDef(a.tf).label + ' 실시간 캔들 대기 중 (LIVE 연결 후 평가됩니다)<br>';
   }
@@ -1667,6 +2210,19 @@ function renderTrade(){
     ai += '<br>최근 판단 ' + kstDT(ld.ts) + ' · <b>' + autoActionText(ld) + '</b> · 사유 ' + esc(ld.reason || '') + (ld.kind === 'preview' ? ' <span class="muted">(미리보기 · 미실행)</span>' : '');
   }
   setHTML('autoInfo', ai);
+
+  /* v3: 자동매매 판단 근거 — 현재 실시간 예측값을 사람 말로 선명하게 */
+  var basisHtml;
+  if (ld && ld.basis) {
+    basisHtml = esc(ld.basis) + ' <span class="muted">· ' + kstDT(ld.ts) + (ld.kind === 'preview' ? ' 미리보기' : '') + ' · 기준 ' + esc(ld.mode === 'score' ? ('앙상블 점수 ±' + CFG.TRADE_ABS) : ('예측 ' + (isNum(ld.thresh) ? ld.thresh : athv) + '%')) + '</span>';
+  } else if (ctx) {
+    basisHtml = esc(tgm.sym + ' ' + tfDef(a.tf).label + ' ▲ 상승 ' + ctx.pred.up.toFixed(1) + '% · ▼ 하락 ' + ctx.pred.down.toFixed(1) + '% → 기준 ' + athv + '% 대비 ' + signalText(ctx.pred.signal));
+  } else {
+    basisHtml = '실시간 캔들 데이터 대기 중 — 연결되면 현재 예측값과 판단 근거를 표시합니다';
+  }
+  setHTML('autoBasis', '<b>🤖 자동매매 판단 근거</b><span class="ab-main">' + basisHtml + '</span>');
+
+  renderPredBoard();
 }
 function renderTradeHistory(){
   var n = S.trades.length, buys = 0, sells = 0, pnl = 0, cost = 0;
@@ -1991,6 +2547,7 @@ function renderBattle(){
   renderBetPanel(key, tfId, closed, ens, ob);
   drawChart($('chartCanvas'), bars, closed, tf, ob);
   updateCountdowns();
+  renderPredBoard(now);
 }
 function updateCountdowns(){
   var now = Date.now(), key = keyOf(LIVE.activeMarket, LIVE.activeTf), tf = tfDef(LIVE.activeTf);
@@ -2273,6 +2830,99 @@ function renderEvolve(){
       + '<span class="sr">최고 보상 모델 ' + MODEL_INFO[L.top].label + ' (' + fmtSigned(L.topG, 2) + 'z) → 가중치 갱신</span></div>';
   }
   setHTML('liveEvoLog', lg);
+  renderVersionUI();
+}
+
+/* ============================================================
+   8.5 v3 — 모델 버전 타임라인 렌더 (진화 탭 + 기록 탭)
+   ============================================================ */
+function versionDeltaHTML(d, unit){
+  if (!isNum(d)) return '<span class="v-delta">—</span>';
+  var cls = d > 0 ? 'up' : (d < 0 ? 'down' : '');
+  return '<span class="v-delta ' + cls + '">' + (d > 0 ? '+' : '') + d.toFixed(1) + unit + '</span>';
+}
+function versionItemHTML(v, idx, mv){
+  var isCur = idx === mv.activeIdx;
+  var srcTxt = v.source === 'init' ? '초기' : (v.source === 'manual' ? '수동 업그레이드' : '자동 업그레이드');
+  var head = '<div class="v-head"><span class="v-name">' + esc(v.name) + '</span>'
+    + (isCur ? '<span class="v-tag cur">현재 활성</span>' : '')
+    + '<span class="v-tag ' + (v.source === 'init' ? '' : 'auto') + '">' + srcTxt + '</span>'
+    + '<span class="v-time">' + kstDT(v.ts) + '</span>'
+    + (!isCur ? '<button class="v-roll" data-ver-rollback="' + idx + '">↩️ 이 버전으로 복원</button>' : '')
+    + '</div>';
+  var metrics = '<div class="v-metrics">'
+    + '예측 <b>' + (v.preds || 0) + '건</b> · 적중률 <b>' + (isNum(v.hitRate) ? v.hitRate.toFixed(1) : '0.0') + '%</b> ' + versionDeltaHTML(v.deltaHit, '%p')
+    + ' · 매매 <b>' + (v.exits || 0) + '건</b> 승률 <b>' + (isNum(v.winRate) ? v.winRate.toFixed(1) : '0.0') + '%</b> ' + versionDeltaHTML(v.deltaWin, '%p')
+    + ' · 실현손익 <b class="' + ((v.pnl || 0) >= 0 ? 'up' : 'down') + '">' + ((v.pnl || 0) >= 0 ? '+' : '') + fmtWon(Math.round(v.pnl || 0)) + '</b> '
+    + (isNum(v.deltaPnl) ? '<span class="v-delta ' + (v.deltaPnl > 0 ? 'up' : (v.deltaPnl < 0 ? 'down' : '')) + '">' + (v.deltaPnl > 0 ? '+' : '') + fmtWon(Math.round(v.deltaPnl)) + '</span>' : '')
+    + '</div>';
+  var chg = '';
+  if (v.changes && v.changes.length) {
+    var any = false;
+    for (var i = 0; i < v.changes.length; i++) {
+      var c = v.changes[i];
+      if (!(Math.abs(c.delta) >= 0.00005)) continue;
+      any = true;
+      var shortN = MODEL_SHORT[c.model] || c.model;
+      chg += '<span class="v-chg ' + (c.delta > 0 ? 'up' : 'down') + '">' + shortN + ' ' + (c.from * 100).toFixed(1) + '%→' + (c.to * 100).toFixed(1) + '% (' + (c.delta > 0 ? '+' : '') + (c.delta * 100).toFixed(1) + '%p)</span>';
+    }
+    if (!any) chg = '<span class="v-chg">가중치 변화 없음</span>';
+  }
+  var wtxt = '';
+  for (var j = 0; j < MODEL_NAMES.length; j++) wtxt += (j ? ' · ' : '') + (MODEL_SHORT[MODEL_NAMES[j]] || MODEL_NAMES[j]) + ' ' + (v.w[j] * 100).toFixed(1) + '%';
+  return '<div class="vitem ' + (isCur ? 'active' : 'dim') + '">' + head + metrics
+    + '<div class="v-reason">' + esc(v.reason || '') + '</div>'
+    + '<div class="v-reason">가중치: ' + wtxt + '</div>'
+    + (chg ? '<div class="v-changes">' + chg + '</div>' : '')
+    + '</div>';
+}
+function renderVersionUI(){
+  var mv = ensureModelVer();
+  var act = activeVersion();
+  var cardEl = $('modelVersionCard');
+  if (!cardEl) return;
+  if (!act) return;
+  var p = mv.pending, t = mv.totals;
+  var akey = act.key || keyOf(LIVE.activeMarket, LIVE.activeTf);
+  var asp = splitKey(akey);
+  var ameta = CFG.MARKET_META[asp.market];
+  var keyTxt = (ameta ? ameta.sym : asp.market) + ' ' + tfDef(asp.tf).label;
+  var hitNow = t.preds > 0 ? round1(t.predHits / t.preds * 100) : 0;
+  var winNow = t.exits > 0 ? round1(t.wins / t.exits * 100) : 0;
+  var wr = '';
+  var maxWv = 0, wi;
+  for (wi = 0; wi < 5; wi++) if (act.w[wi] > maxWv) maxWv = act.w[wi];
+  if (!(maxWv > 0)) maxWv = 1;
+  for (wi = 0; wi < MODEL_NAMES.length; wi++) {
+    var mi = MODEL_INFO[MODEL_NAMES[wi]];
+    wr += '<div class="wrow"><div><div style="font-weight:700">' + mi.icon + ' ' + mi.label + '</div><div class="wsub">' + mi.sub + '</div></div>'
+      + '<div class="wbar"><i style="width:' + Math.round(act.w[wi] / maxWv * 100) + '%"></i></div><div class="wv">' + (act.w[wi] * 100).toFixed(1) + '%</div></div>';
+  }
+  var card = '<div class="ver-head"><span class="ver-name">' + esc(act.name) + '</span><span class="ver-badge">현재 활성 버전</span>'
+    + '<span class="v-time">' + kstDT(act.ts) + ' · 기준 종목 ' + esc(keyTxt) + '</span></div>'
+    + '<div class="ver-stats">'
+    + tileHTML('누적 예측 정산', t.preds + '건', '', '적중 ' + t.predHits + '건 · 적중률 ' + hitNow.toFixed(1) + '%')
+    + tileHTML('누적 매매 청산', t.exits + '건', '', '승 ' + t.wins + '건 · 승률 ' + winNow.toFixed(1) + '%')
+    + tileHTML('누적 실현 손익', (t.pnl >= 0 ? '+' : '') + fmtWon(Math.round(t.pnl)), t.pnl >= 0 ? 'up' : 'down', '모의 체결 기준 (수수료·슬리피지 반영)')
+    + tileHTML('이전 버전 대비', isNum(act.deltaHit) ? ((act.deltaHit > 0 ? '+' : '') + act.deltaHit.toFixed(1) + '%p') : '—', isNum(act.deltaHit) ? (act.deltaHit >= 0 ? 'up' : 'down') : '', '예측 적중률 변화 · 이전 ' + (mv.activeIdx > 0 ? esc(mv.versions[mv.activeIdx - 1].name) : '—'))
+    + '</div>'
+    + '<div class="sec-title" style="margin-top:4px">현재 5모델 가중치</div>' + wr
+    + '<div class="v-reason" style="margin-top:6px">다음 자동 업그레이드까지 — 실시간 예측 정산 <b>' + p.preds + '/' + CFG.PRED_WINDOW + '</b> · 매매 청산 <b>' + p.exits + '/' + CFG.TRADE_WINDOW + '</b> (예측 ' + CFG.PRED_WINDOW + '건 또는 청산 ' + CFG.TRADE_WINDOW + '건이 쌓일 때마다 기록 기반으로 새 버전이 자동 생성됩니다)</div>';
+  setHTML('modelVersionCard', card);
+  var tl = '';
+  for (var i = mv.versions.length - 1; i >= 0; i--) tl += versionItemHTML(mv.versions[i], i, mv);
+  setHTML('versionTimeline', tl);
+  var hs = '<div class="ver-head"><span class="ver-name" style="font-size:17px">' + esc(act.name) + '</span><span class="ver-badge">현재 활성 버전</span>'
+    + '<span class="v-time">' + kstDT(act.ts) + '</span></div>'
+    + '<div class="v-metrics">총 ' + mv.versions.length + '개 버전 · 예측 ' + t.preds + '건 적중률 <b>' + hitNow.toFixed(1) + '%</b> · 매매 ' + t.exits + '건 승률 <b>' + winNow.toFixed(1) + '%</b> · 실현손익 <b class="' + (t.pnl >= 0 ? 'up' : 'down') + '">' + (t.pnl >= 0 ? '+' : '') + fmtWon(Math.round(t.pnl)) + '</b> · 다음 업그레이드까지 예측 ' + p.preds + '/' + CFG.PRED_WINDOW + ' · 청산 ' + p.exits + '/' + CFG.TRADE_WINDOW + '</div>';
+  setHTML('histVersionSummary', hs);
+  var hl = '';
+  var lim = Math.min(mv.versions.length, 5);
+  for (var k = 0; k < lim; k++) { var idx = mv.versions.length - 1 - k; hl += versionItemHTML(mv.versions[idx], idx, mv); }
+  if (mv.versions.length > lim) hl += '<div class="empty">… 외 ' + (mv.versions.length - lim) + '개 (진화 탭에서 전체 보기)</div>';
+  setHTML('histVersionList', hl);
+  setText('histVerHint', '버전 ' + mv.versions.length + '개 · 기록 기반 자동 업그레이드');
+  setText('verHint', '현재 ' + act.name + ' · 자동 트리거 예측 ' + CFG.PRED_WINDOW + '건 / 청산 ' + CFG.TRADE_WINDOW + '건');
 }
 
 /* ============================================================
@@ -2286,6 +2936,7 @@ function renderHistory(){
     + '<div class="hstat"><div class="hl">AI 적중률</div><div class="hv">' + (n ? Math.round(aiWins / n * 100) : 0) + '%</div></div>'
     + '<div class="hstat"><div class="hl">최고 콤보 · 누적 손익</div><div class="hv gold">🔥' + S.bestCombo + ' <span class="' + (pnl >= 0 ? 'up' : 'down') + '" style="font-size:12.5px">' + (pnl >= 0 ? '+' : '') + fmtWon(pnl) + '</span></div></div>';
   setHTML('histStats', h);
+  renderVersionUI();
   if (!n) { setHTML('historyList', '<div class="empty">아직 기록이 없습니다. 배틀 탭에서 첫 예측을 시작하세요!</div>'); setText('historyHint', ''); return; }
   var html = '', lim = Math.min(n, 60);
   for (var j = 0; j < lim; j++) html += battleRowHTML(S.battles[j], true);
@@ -2411,6 +3062,30 @@ function wireEvents(){
   if (aslc) aslc.addEventListener('click', function(e){ var t = e.target; var b = t && t.closest ? t.closest('[data-auto-sl]') : null; if (b) setAutoCfg('sl', b.getAttribute('data-auto-sl')); });
   var atpc = $('autoTpChips');
   if (atpc) atpc.addEventListener('click', function(e){ var t = e.target; var b = t && t.closest ? t.closest('[data-auto-tp]') : null; if (b) setAutoCfg('tp', b.getAttribute('data-auto-tp')); });
+  var amoc = $('autoModeChips');
+  if (amoc) amoc.addEventListener('click', function(e){ var t = e.target; var b = t && t.closest ? t.closest('[data-auto-mode]') : null; if (b) setAutoCfg('mode', b.getAttribute('data-auto-mode')); });
+  var athc = $('autoThreshChips');
+  if (athc) athc.addEventListener('click', function(e){ var t = e.target; var b = t && t.closest ? t.closest('[data-auto-thresh]') : null; if (b) setAutoCfg('thresh', b.getAttribute('data-auto-thresh')); });
+  /* v3: 모델 버전 업그레이드 / 롤백 / 타임라인 복원 */
+  bindClick('btnVersionUpgrade', function(){
+    var v = upgradeModelVersion('manual', keyOf(LIVE.activeMarket, LIVE.activeTf), '');
+    if (v) { renderAll(); }
+  });
+  bindClick('btnVersionRollback', function(){
+    var v = rollbackModelVersion();
+    if (v) { renderAll(); }
+  });
+  bindClick('btnGoEvolve', function(){ setTab('evolve'); });
+  var vtlIds = ['versionTimeline', 'histVersionList'];
+  for (var vti = 0; vti < vtlIds.length; vti++) {
+    (function(cid){
+      var cel = $(cid);
+      if (cel) cel.addEventListener('click', function(e){
+        var t = e.target; var b = t && t.closest ? t.closest('[data-ver-rollback]') : null;
+        if (b) { var tv = restoreVersionAt(Number(b.getAttribute('data-ver-rollback'))); if (tv) renderAll(); }
+      });
+    })(vtlIds[vti]);
+  }
   var rb = $('btnResetBalance');
   if (rb) rb.addEventListener('click', function(){
     if (typeof confirm === 'function' && !confirm('모의 자본금을 ₩100,000으로 리셋할까요? (보유 코인·체결 내역·진행 중 예측·자동매매 초기화, 배틀 기록·XP는 유지)')) return;
@@ -2427,7 +3102,16 @@ function wireEvents(){
     S = defaultState(); S.daily = { date: todayKst(), claimed: {} }; saveState(); renderAll(); toast('모든 기록을 초기화했습니다');
   });
   if (typeof window !== 'undefined' && window.addEventListener) {
-    window.addEventListener('resize', function(){ renderBattle(); });
+    window.addEventListener('resize', function(){ adjustStickyOffsets(); renderBattle(); });
+  }
+}
+function adjustStickyOffsets(){
+  var h = $('hdr'), top = 56;
+  try { if (h && isNum(h.offsetHeight) && h.offsetHeight > 0) top = h.offsetHeight + 2; } catch (e) {}
+  var ids = ['predStickBattle', 'predStickTrade'];
+  for (var i = 0; i < ids.length; i++) {
+    var el = $(ids[i]);
+    if (el && el.style) el.style.top = top + 'px';
   }
 }
 function registerSW(){
@@ -2445,6 +3129,8 @@ function init(){
   return loadSeeds().then(function(){
     normSeedStore();
     ensureSeedCandles();
+    ensureModelVer();
+    adjustStickyOffsets();
     return Promise.all([pollTicker(), pollAllCandles()]);
   }).then(function(){
     renderAll();
@@ -2502,7 +3188,14 @@ if (typeof window !== 'undefined') {
     setAutoOn: setAutoOn, setAutoCfg: setAutoCfg, resetTradeAccount: resetTradeAccount,
     equityNow: equityNow, holdingsValue: holdingsValue, lockedStakes: lockedStakes, unrealizedPnl: unrealizedPnl,
     getHolding: getHolding, tradePrice: tradePrice, lastPriceAny: lastPriceAny, renderTrade: renderTrade,
-    renderTradeHistory: renderTradeHistory, defaultAuto: defaultAuto
+    renderTradeHistory: renderTradeHistory, defaultAuto: defaultAuto,
+    probFromScore: probFromScore, probPair: probPair, signalOfProb: signalOfProb, computePrediction: computePrediction,
+    predictionFor: predictionFor, renderPredBoard: renderPredBoard, defaultModelVer: defaultModelVer,
+    ensureModelVer: ensureModelVer, activeVersion: activeVersion, upgradeModelVersion: upgradeModelVersion,
+    rollbackModelVersion: rollbackModelVersion, restoreVersionAt: restoreVersionAt,
+    recordPredictionSettlement: recordPredictionSettlement, recordTradeExit: recordTradeExit,
+    renderVersionUI: renderVersionUI, nextVersionName: nextVersionName, autoModeOf: autoModeOf, autoThreshOf: autoThreshOf,
+    currentVotesFor: currentVotesFor, adjustStickyOffsets: adjustStickyOffsets, loadState: loadState, saveState: saveState
   };
 }
 })();

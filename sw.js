@@ -1,6 +1,7 @@
 /* crypto-lab Service Worker — 앱 셸 캐시 (업비트 공개 API 등 외부 요청은 캐시하지 않음)
-   v2: 화면/스크립트는 네트워크 우선(오프라인일 때만 캐시 폴백) → 기존 방문자도 배포 즉시 최신 화면 수신 */
-const CACHE = 'crypto-lab-v2';
+   v3: 실시간 예측 보드 · 예측 연동 자동매매 · 기록 기반 모델 버전 진화
+       화면/스크립트는 네트워크 우선(오프라인일 때만 캐시 폴백) → 기존 방문자도 배포 즉시 최신 화면 수신 */
+const CACHE = 'crypto-lab-v3';
 const SHELL = [
   './',
   './index.html',
