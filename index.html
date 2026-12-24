@@ -713,7 +713,13 @@ var CFG = {
   PRED_WINDOW: 5,            // 실시간 예측 정산 5건마다 자동 버전 업그레이드
   TRADE_WINDOW: 3,           // 매매 청산 3건마다 자동 버전 업그레이드
   MAX_VERSIONS: 60,
-  VERSION_START: 'v1.0.0'
+  VERSION_START: 'v1.0.0',
+  /* 업비트 시세(Origin 헤더) 요청은 10초당 1회 정책 → 모든 시세/캔들 요청을 페이서로 11초 이상 간격으로 직렬화 */
+  NET_MIN_GAP: 11000,
+  NET_PAUSE_429: 22000,
+  TICKER_MIN: 11000,
+  ACTIVE_CANDLE_MIN: 30000,
+  OTHER_CANDLE_MIN: 180000
 };
 var MODEL_NAMES = ['MA_Trend', 'RSI_Reversion', 'Vol_Breakout', 'Volume_Momentum', 'BB_Regime'];
 var MODEL_INFO = {
@@ -1237,7 +1243,7 @@ function renderPredBoard(now){
       + '<span class="pred-title">🔮 실시간 예측 보드</span>'
       + '<span class="pred-key">' + meta.sym + ' · ' + tf.label + '</span>'
       + '<span class="pred-sig ps-' + pred.signal + '">' + signalLabel(pred.signal) + '</span>'
-      + '<span class="pred-upd">' + kstHMS(now) + ' 갱신</span>'
+      + '<span class="pred-upd">' + (LIVE.lastFetchAt ? ('시세 ' + kstHMS(LIVE.lastFetchAt) + ' 수신') : '시세 대기') + '</span>'
       + '</div>'
       + '<div class="pred-main">'
       + '<div class="pred-side su"><span class="pg">▲</span><span class="pl">상승 확률</span><span class="pp">' + upPct.toFixed(1) + '%</span></div>'
@@ -1433,7 +1439,8 @@ var SEED_CANDLES = {};
 var EVO_UI = { ds: 'KRW-BTC_1h' };
 var LIVE = {
   tickers: {}, candles: {}, activeMarket: 'KRW-BTC', activeTf: '5m',
-  apiOk: false, lastFetchAt: 0, lastSettlePoll: 0, ens: {}, polling: false, predCache: {}
+  apiOk: false, lastFetchAt: 0, lastSettlePoll: 0, ens: {}, polling: false, predCache: {},
+  fetching: false, lastNetAt: 0, lastTickerAt: 0, netPausedUntil: 0, rateLimited: false
 };
 
 function fetchJSON(url, timeoutMs){
@@ -1510,20 +1517,23 @@ function closedBarsOf(bars, tfMs, now){
   return out;
 }
 function pollTicker(){
+  if (!netGateOpen()) return Promise.resolve(false);
+  LIVE.lastNetAt = Date.now(); LIVE.fetching = true;
   return fetchJSON(tickerUrl(), 7000).then(function(arr){
+    LIVE.fetching = false;
     var map = {};
     for (var i = 0; i < arr.length; i++) {
       var t = arr[i];
       map[t.market] = { price: Number(t.trade_price), changePct: Number(t.signed_change_rate) * 100, changePrice: Number(t.signed_change_price),
         high: Number(t.high_price), low: Number(t.low_price), vol24: Number(t.acc_trade_price_24h), ts: Number(t.trade_timestamp || t.timestamp) };
     }
-    LIVE.tickers = map; LIVE.apiOk = true; LIVE.lastFetchAt = Date.now();
+    LIVE.tickers = map; LIVE.apiOk = true; LIVE.lastFetchAt = Date.now(); LIVE.lastTickerAt = LIVE.lastFetchAt; LIVE.rateLimited = false;
     return true;
-  }).catch(function(){ LIVE.apiOk = false; return false; });
+  }).catch(function(e){ LIVE.fetching = false; LIVE.apiOk = false; noteNetError(e); return false; });
 }
 function keysToPoll(){
   var list = [keyOf(LIVE.activeMarket, LIVE.activeTf)];
-  /* v3: 4종목 미니 예측 스트립을 실시간으로 갱신하기 위해 활성 타임프레임의 전 종목을 폴링 */
+  /* v3: 4종목 미니 예측 스트립을 위해 활성 타임프레임의 전 종목을 폴링 (페이서가 11초 간격 직렬 처리) */
   for (var mi = 0; mi < CFG.MARKETS.length; mi++) {
     var mk = keyOf(CFG.MARKETS[mi], LIVE.activeTf);
     if (list.indexOf(mk) < 0) list.push(mk);
@@ -1533,16 +1543,20 @@ function keysToPoll(){
   return list;
 }
 function pollCandlesOne(key){
+  if (!netGateOpen()) return Promise.resolve(false);
   var p = splitKey(key), tf = tfDef(p.tf), market = p.market;
+  LIVE.lastNetAt = Date.now(); LIVE.fetching = true;
   return fetchJSON(candlesUrl(market, tf), 9000).then(function(raw){
+    LIVE.fetching = false;
     var bars = normalizeLiveCandles(raw);
     if (!bars.length) throw new Error('empty');
     LIVE.candles[key] = { bars: bars, source: 'live', fetchedAt: Date.now() };
-    LIVE.apiOk = true; LIVE.lastFetchAt = Date.now();
+    LIVE.apiOk = true; LIVE.lastFetchAt = Date.now(); LIVE.rateLimited = false;
     learnFromClosedBars(key, market, p.tf);
     settleOpenBetsFor(key);
     return true;
-  }).catch(function(){
+  }).catch(function(e){
+    LIVE.fetching = false; noteNetError(e);
     var cur = LIVE.candles[key];
     if (!cur || cur.source !== 'live') {
       var sb = SEED_CANDLES[seedKey(key)];
@@ -1557,6 +1571,62 @@ function pollAllCandles(){
   var keys = keysToPoll(), ps = [];
   for (var i = 0; i < keys.length; i++) ps.push(pollCandlesOne(keys[i]));
   return Promise.all(ps).then(function(){ LIVE.polling = false; }).catch(function(){ LIVE.polling = false; });
+}
+/* ============================================================
+   v3 요청 페이서 — 업비트 “Origin 헤더 요청 10초당 1회” 정책 준수
+   · 모든 시세/캔들 fetch는 netGateOpen()을 통과해야 하며, 마지막 요청 후 11초 이내엔 전송 안 함
+   · 429 응답 시 22초 백오프. 우선순위: 활성 캔들 > 티커 > 자동/배틀 키 > 4종목 스트립 캔들(3분)
+   ============================================================ */
+function netGateOpen(){
+  var now = Date.now();
+  if (LIVE.fetching) return false;
+  if (now < (LIVE.netPausedUntil || 0)) return false;
+  if (LIVE.lastNetAt && now - LIVE.lastNetAt < CFG.NET_MIN_GAP) return false;
+  return true;
+}
+function noteNetError(e){
+  var msg = e && e.message ? String(e.message) : '';
+  if (msg.indexOf('429') >= 0) { LIVE.netPausedUntil = Date.now() + CFG.NET_PAUSE_429; LIVE.rateLimited = true; }
+  return msg;
+}
+function ageOfKeyCandles(key){
+  var d = LIVE.candles[key];
+  return (d && d.fetchedAt && d.source === 'live') ? (Date.now() - d.fetchedAt) : 1e9;
+}
+function pickNextFetch(){
+  var now = Date.now(), cands = [];
+  var activeKey = keyOf(LIVE.activeMarket, LIVE.activeTf);
+  cands.push({ kind: 'candles', key: activeKey, overdue: ageOfKeyCandles(activeKey) - CFG.ACTIVE_CANDLE_MIN, pr: 5 });
+  cands.push({ kind: 'ticker', overdue: (LIVE.lastTickerAt ? (now - LIVE.lastTickerAt) : 1e9) - CFG.TICKER_MIN, pr: 4 });
+  if (S.auto) {
+    var ak = keyOf(S.auto.market, S.auto.tf);
+    if (ak !== activeKey) cands.push({ kind: 'candles', key: ak, overdue: ageOfKeyCandles(ak) - CFG.ACTIVE_CANDLE_MIN, pr: 6 });
+  }
+  for (var ok in S.open) if (Object.prototype.hasOwnProperty.call(S.open, ok) && ok !== activeKey) cands.push({ kind: 'candles', key: ok, overdue: ageOfKeyCandles(ok) - CFG.ACTIVE_CANDLE_MIN, pr: 7 });
+  for (var i = 0; i < CFG.MARKETS.length; i++) {
+    var mk = keyOf(CFG.MARKETS[i], LIVE.activeTf);
+    if (mk === activeKey) continue;
+    cands.push({ kind: 'candles', key: mk, overdue: ageOfKeyCandles(mk) - CFG.OTHER_CANDLE_MIN, pr: 2 });
+  }
+  var best = null;
+  for (var c = 0; c < cands.length; c++) {
+    var cd = cands[c];
+    if (cd.overdue < 0) continue;
+    if (!best || cd.overdue > best.overdue || (cd.overdue === best.overdue && cd.pr > best.pr)) best = cd;
+  }
+  return best;
+}
+function afterNetChange(){
+  if (S.auto && S.auto.on) autoEvaluate();
+  renderAll();
+}
+function pacerStep(){
+  if (!netGateOpen()) return false;
+  var task = pickNextFetch();
+  if (!task) return false;
+  var pr = task.kind === 'ticker' ? pollTicker() : pollCandlesOne(task.key);
+  pr.then(function(ok){ if (ok) afterNetChange(); });
+  return true;
 }
 
 /* ---------- 브라우저 온라인 자가진화 ---------- */
@@ -2264,7 +2334,7 @@ function updateBadge(){
   else if (live) { el.textContent = '🟡 시드 폴백'; el.className = 'badge fallback'; }
   else if (LIVE.apiOk) { el.textContent = '🟡 시드 폴백 (실시간 대기)'; el.className = 'badge fallback'; }
   else { el.textContent = '🟠 오프라인 시드 (마지막 실측 캐시)'; el.className = 'badge offline'; }
-  setText('lastUpdate', LIVE.lastFetchAt ? ('업데이트 ' + kstHM(LIVE.lastFetchAt)) : '연결 대기');
+  setText('lastUpdate', LIVE.rateLimited ? '업비트 요청 제한(429) 대기' : (LIVE.lastFetchAt ? ('업데이트 ' + kstHM(LIVE.lastFetchAt)) : '연결 대기'));
 }
 function renderHeader(){
   var eq = equityNow();
@@ -2997,7 +3067,7 @@ function toast(msg, kind){
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(function(){ el.className = 'toast'; }, 2800);
 }
-var tickTimer = null, tickTimer2 = null;
+var tickTimer = null, tickTimer2 = null, pacerTimer = null;
 function onSecondTick(){
   updateCountdowns();
   // 1분마다 헤더/배틀 경량 갱신 (시세 폴링과 별개로 가벼운 UI 갱신)
@@ -3139,20 +3209,17 @@ function init(){
     saveState();
     if (tickTimer) clearInterval(tickTimer);
     if (tickTimer2) clearInterval(tickTimer2);
+    if (pacerTimer) clearInterval(pacerTimer);
     tickTimer = setInterval(onSecondTick, 1000);
+    /* 5초마다 UI 경량 갱신 (네트워크 요청 없음 — 최신 수신 데이터로 예측 보드·시세·헤더 재렌더) */
     tickTimer2 = setInterval(function(){
-      pollTicker().then(function(){
-        if (S.auto.on) autoEvaluate();
-        updateBadge(); renderHeader(); renderMarketTabs(); renderBattle();
-        if (ACTIVE_TAB === 'trade') renderTrade();
-      });
+      updateBadge(); renderHeader(); renderMarketTabs();
+      if (ACTIVE_TAB === 'battle') renderBattle();
+      if (ACTIVE_TAB === 'trade') renderTrade();
     }, 5000);
-    setInterval(function(){
-      pollAllCandles().then(function(){
-        if (S.auto.on) autoEvaluate();
-        renderAll();
-      });
-    }, 12000);
+    /* v3 요청 페이서: 2초마다 확인하되 실제 시세/캔들 요청은 11초 이상 간격으로 1건씩 (업비트 Origin 10초당 1회 정책) */
+    pacerTimer = setInterval(pacerStep, 2000);
+    setTimeout(pacerStep, 700);
     if (typeof document !== 'undefined' && document.readyState === 'complete') {
       registerSW();
     } else if (typeof window !== 'undefined' && window.addEventListener) {
@@ -3195,7 +3262,8 @@ if (typeof window !== 'undefined') {
     rollbackModelVersion: rollbackModelVersion, restoreVersionAt: restoreVersionAt,
     recordPredictionSettlement: recordPredictionSettlement, recordTradeExit: recordTradeExit,
     renderVersionUI: renderVersionUI, nextVersionName: nextVersionName, autoModeOf: autoModeOf, autoThreshOf: autoThreshOf,
-    currentVotesFor: currentVotesFor, adjustStickyOffsets: adjustStickyOffsets, loadState: loadState, saveState: saveState
+    currentVotesFor: currentVotesFor, adjustStickyOffsets: adjustStickyOffsets, loadState: loadState, saveState: saveState,
+    netGateOpen: netGateOpen, pickNextFetch: pickNextFetch, pacerStep: pacerStep, noteNetError: noteNetError, pollCandlesOne: pollCandlesOne
   };
 }
 })();
