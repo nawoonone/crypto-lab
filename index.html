@@ -1482,6 +1482,8 @@ function autoEvaluate(opts){
   if (executed) {
     if (dd.action === 'buy') toast('🤖 자동매매 매수 · ' + sym + ' ' + fmtWon(Math.round(dec.notional)) + ' (' + dd.reason + ' · 점수 ' + fmtSigned(score, 3) + ')', 'win');
     else toast('🤖 자동매매 매도 · ' + sym + ' ' + dd.reason + ' · 실현 ' + (dec.pnl >= 0 ? '+' : '') + fmtWon(Math.round(dec.pnl)) + ' (' + fmtPct(dec.pnlPct, 2) + ')', dec.pnl >= 0 ? 'win' : 'lose');
+  } else if (opts.explicit && !halted) {
+    toast('🤖 자동 판단: ' + sym + ' ' + tf.label + ' · ' + autoActionText(dec) + ' · ' + dec.reason);
   }
   return dec;
 }
@@ -1494,7 +1496,8 @@ function setAutoOn(on){
     if (!isNum(a.dayStartEquity) || a.dayStartEquity <= 0) a.dayStartEquity = equityNow();
     a.on = true; saveState();
     toast('🟢 자동매매 실행 중 — 현재 AI 신호로 즉시 1회 판단합니다');
-    autoEvaluate({ force: true, explicit: true });
+    var dec0 = autoEvaluate({ force: true });
+    if (!dec0) toast('🟢 자동매매 실행 중 — 실시간 시세·캔들이 준비되면 자동으로 판단합니다');
     renderAll();
     return true;
   }
