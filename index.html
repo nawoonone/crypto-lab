@@ -1657,8 +1657,8 @@ function ageOfKeyCandles(key){
 function pickNextFetch(){
   var now = Date.now(), best = null, seen = {};
   var tfAuto = (S.auto && S.auto.tf) ? S.auto.tf : LIVE.activeTf;
-  function consider(kind, key, target, pr){
-    var age = kind === 'ticker' ? (LIVE.lastTickerAt ? now - LIVE.lastTickerAt : 1e9) : ageOfKeyCandles(key);
+  function consider(kind, key, target, pr, ageOverride){
+    var age = isNum(ageOverride) ? ageOverride : (kind === 'ticker' ? (LIVE.lastTickerAt ? now - LIVE.lastTickerAt : 1e9) : ageOfKeyCandles(key));
     var ratio = age / target;
     var cand = { kind: kind, key: key, overdue: age - target, ratio: ratio, pr: pr, target: target };
     if (!best || ratio > best.ratio || (ratio === best.ratio && pr > best.pr)) best = cand;
@@ -1683,8 +1683,8 @@ function pickNextFetch(){
   for (var ok in S.open) {
     if (hasOwn(S.open, ok) && !seen[ok]) { seen[ok] = 1; consider('candles', ok, 30000, 7); }
   }
-  /* 5) 티커 (현재가) — ~55초 */
-  consider('ticker', null, CFG.TICKER_MIN, 4);
+  /* 5) 티커 (현재가) — ~55초 · 아직 한 번도 못 받았으면 캔들보다 먼저(첫 가격 표시 즉시 확보) */
+  consider('ticker', null, CFG.TICKER_MIN, LIVE.lastTickerAt ? 4 : 9, LIVE.lastTickerAt ? null : 1e12);
   return best;
 }
 function afterNetChange(){
