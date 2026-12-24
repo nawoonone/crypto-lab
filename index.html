@@ -2518,7 +2518,12 @@ function renderAutoScanTable(rows, a){
     else if (act === 'sell') { actTxt = '매도'; actCls = 'a-sell'; subTxt = r.dd.reason || '신호(하락)'; }
     else if (r.dd.reason && r.dd.reason.indexOf('쿨다운') >= 0) { actTxt = '대기'; actCls = 'a-wait'; subTxt = '재진입 쿨다운'; }
     else if (r.holding) { actTxt = '보유'; actCls = 'a-hold'; subTxt = '평가 ' + fmtPct(isNum(r.dd.pnlPct) ? r.dd.pnlPct : 0, 2); }
-    else { actTxt = '관망'; actCls = 'a-wait'; subTxt = '기준 ' + autoThreshOf(a) + '% 미달'; }
+    else {
+      actTxt = '관망'; actCls = 'a-wait';
+      if (autoModeOf(a) === 'prob' && dn >= autoThreshOf(a)) subTxt = '하락 신호 · 현물 대기(롱 전용)';
+      else if (autoModeOf(a) === 'score') subTxt = '점수 ±' + CFG.TRADE_ABS + ' 이내';
+      else subTxt = '기준 ' + autoThreshOf(a) + '% 미달';
+    }
     var hit = (act === 'buy' || act === 'sell');
     h += '<div class="st-row' + (hit ? ' hit' : '') + '">'
       + '<span class="st-sym" style="color:' + mm.color + '">' + mm.sym + '</span>'
